@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Miami Bitcoin Events</title>
-<meta name="claude:search" content="A bold, playful one-page website for a Miami Bitcoin meetup community. Full-bleed Bitcoin orange poster hero with a retro sunset, palm trees and a Bitcoin sun, a scrolling ticker, sticker badges, event tickets with RSVP links, the group's regular meetup series and social links. Neo-brutalist style with chunky black outlines and hard shadows.">
+<meta name="claude:search" content="A bold, playful one-page website for a Miami Bitcoin meetup community. Full-bleed Bitcoin orange poster hero with a retro sunset, palm trees and a Bitcoin sun, a scrolling ticker, sticker badges, event tickets with RSVP links, the group's regular meetup series and social links. A live list of this month's events pulled from Meetup, links to Meetup, Luma and the Orange Pill App. Neo-brutalist style with chunky black outlines and hard shadows.">
 <meta name="description" content="Miami Bitcoin Events: coffee, sunset happy hours, dev seminars and builder nights for Bitcoiners in Miami.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -89,7 +89,7 @@ nav .btn{min-height:44px;padding:0 18px;box-shadow:4px 4px 0 var(--sand)}
 
 .join{background:var(--pink);color:var(--ink);border-bottom:3px solid var(--ink)}
 .join .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-.join p{font-size:18px;font-weight:500;max-width:34em}
+.join p{font-size:18px;font-weight:500;max-width:34em;margin-bottom:26px}
 form{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
 input{flex:1 1 220px;min-height:52px;border:3px solid var(--ink);border-radius:14px;background:var(--sand);color:var(--ink);padding:0 18px;font:16px Inter,sans-serif}
 #msg{font-weight:600;min-height:1.5em;margin:12px 0 0}
@@ -120,9 +120,9 @@ footer p{margin:0;font-size:15px}
    Miami Bitcoin Events
   </a>
   <ul>
-   <li><a href="#about">Who we are</a></li>
    <li><a href="#events">Events</a></li>
-   <li><a href="#join">Join</a></li>
+   <li><a href="#join">Where to RSVP</a></li>
+   <li><a href="#about">Who we are</a></li>
   </ul>
   <a class="btn" href="https://www.meetup.com/miamibitcoinevents/">Join on Meetup</a>
  </div>
@@ -134,8 +134,8 @@ footer p{margin:0;font-size:15px}
    <h1>Bitcoin.<br>Miami.<br><em>In person.</em></h1>
    <p>Morning coffee, sunset happy hours, dev seminars and builder nights. Real Bitcoiners, real conversations, all over Miami. Every experience level welcome.</p>
    <div class="cta">
-    <a class="btn" href="#events">What's on this week</a>
-    <a class="btn lite" href="#join">Get the newsletter</a>
+    <a class="btn" href="#events">See this month's events</a>
+    <a class="btn lite" href="#join">Find us on Luma &amp; Orange Pill</a>
    </div>
   </div>
   <div class="art">
@@ -171,6 +171,30 @@ footer p{margin:0;font-size:15px}
 
 <div class="ticker" aria-hidden="true"><div id="tick"></div></div>
 
+<section class="band events" id="events">
+ <div class="wrap">
+  <div class="head">
+   <div>
+    <h2 id="mhead">This month in<br>Miami Bitcoin</h2>
+    <p id="mnote">Pulled live from our Meetup calendar. Times are Eastern.</p>
+   </div>
+   <a class="btn" href="https://www.meetup.com/miamibitcoinevents/events/">Full calendar on Meetup</a>
+  </div>
+  <div class="tix" id="tix"><p>Loading events…</p></div>
+ </div>
+</section>
+
+<section class="band join" id="join">
+ <div class="wrap">
+  <div>
+   <h2>Find us on every app.</h2>
+   <p>RSVP wherever you already are. Meetup also gets you the monthly newsletter: Miami meetups, the big Florida Bitcoin events, and the news worth knowing.</p>
+   <a class="btn" href="https://www.meetup.com/miamibitcoinevents/">Join on Meetup</a>
+  </div>
+  <div class="links" id="links"></div>
+ </div>
+</section>
+
 <section class="band about" id="about">
  <div class="wrap">
   <div>
@@ -185,35 +209,8 @@ footer p{margin:0;font-size:15px}
  </div>
 </section>
 
-<section class="band events" id="events">
- <div class="wrap">
-  <div class="head">
-   <div>
-    <h2>Grab a ticket.<br>Show up.</h2>
-    <p>All free to RSVP on Meetup. Times are Eastern.</p>
-   </div>
-   <a class="btn" href="https://www.meetup.com/miamibitcoinevents/events/">See every event</a>
-  </div>
-  <div class="tix" id="tix"></div>
-  <p class="note">Copied from the group's Meetup page on Dec 12, 2026.</p>
- </div>
-</section>
 
-<section class="band join" id="join">
- <div class="wrap">
-  <div>
-   <h2>Don't miss the next one.</h2>
-   <p>One email a month: Miami Bitcoin meetups, the big Florida Bitcoin events, and the news worth knowing.</p>
-   <form id="signup" novalidate>
-    <label for="email" style="position:absolute;left:-9999px">Email address</label>
-    <input id="email" type="email" placeholder="satoshi@example.com" autocomplete="email" required>
-    <button class="btn" type="submit">I'm in</button>
-   </form>
-   <p id="msg" role="status"><span class="ph">Signup form not connected yet.</span></p>
-  </div>
-  <div class="links" id="links"></div>
- </div>
-</section>
+
 
 <footer>
  <div class="wrap">
@@ -238,36 +235,45 @@ footer p{margin:0;font-size:15px}
  ];
  document.getElementById('series').innerHTML=series.map(x=>`<div style="--c:${x.c}"><small>${esc(x.w)}</small><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p></div>`).join('');
 
- const events=[
-  {m:'Dec',d:15,day:'Tue',t:'8:00 AM',title:'Timechain Tuesdays: Coffee & Bitcoin',where:"The Dock's coffee shop, 400 NW 26th St, Wynwood",u:'317579310'},
-  {m:'Dec',d:15,day:'Tue',t:'5:00 PM',title:'South Beach Bitcoin Happy Hour',where:"Monty's, 300 Alton Rd, Miami Beach",u:'316651331'},
-  {m:'Dec',d:16,day:'Wed',t:'6:30 PM',title:'₿uilder Miami',where:'The DOCK, 400 NW 26th St, Wynwood',u:'317748657'},
-  {m:'Dec',d:22,day:'Tue',t:'8:00 AM',title:'Timechain Tuesdays: Coffee & Bitcoin',where:'400 NW 26th St, Wynwood',u:'317671754'}
+ const sample=[
+  {start:'2026-12-15T08:00',title:'Timechain Tuesdays - Coffee & Bitcoin',location:"The Dock's coffee shop, 400 NW 26th St, Miami",url:'https://www.meetup.com/miamibitcoinevents/events/317579310/'},
+  {start:'2026-12-15T17:00',title:'South Beach Miami Bitcoin Happy Hour',location:"Monty's, 300 Alton Rd, Miami Beach",url:'https://www.meetup.com/miamibitcoinevents/events/316651331/'},
+  {start:'2026-12-16T18:30',title:'₿uilder Miami',location:'The DOCK, 400 NW 26th St, Miami',url:'https://www.meetup.com/miamibitcoinevents/events/317748657/'},
+  {start:'2026-12-22T08:00',title:'Timechain Tuesdays - Coffee & Bitcoin',location:'400 NW 26th St, Miami',url:'https://www.meetup.com/miamibitcoinevents/events/317671754/'}
  ];
- document.getElementById('tix').innerHTML=events.map(e=>`
+ const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ const MONTH=['January','February','March','April','May','June','July','August','September','October','November','December'];
+ const DAY=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+ const fmt=st=>{const[y,m,d]=st.slice(0,10).split('-').map(Number),[h,mi]=st.slice(11,16).split(':').map(Number);
+  const wd=DAY[new Date(Date.UTC(y,m-1,d)).getUTCDay()],hh=h%12||12;
+  return{m:MON[m-1],d,wd,t:`${hh}${mi?':'+String(mi).padStart(2,'0'):''} ${h<12?'AM':'PM'}`}};
+ const tix=document.getElementById('tix');
+ const render=(list,month)=>{
+  if(month){const[y,m]=month.split('-').map(Number);document.getElementById('mhead').innerHTML=`${MONTH[m-1]} in<br>Miami Bitcoin`;}
+  if(!list.length){tix.innerHTML='<p>No events posted for this month yet. Check the full calendar on Meetup.</p>';return}
+  tix.innerHTML=list.map(e=>{const f=fmt(e.start);return`
   <article class="tk">
-   <div class="stub"><span>${esc(e.m)}</span><b>${esc(e.d)}</b><span>${esc(e.day)}</span></div>
-   <div class="body"><h3>${esc(e.title)}</h3><p>${esc(e.t)} · ${esc(e.where)}</p>
-   <a href="https://www.meetup.com/miamibitcoinevents/events/${esc(e.u)}/">RSVP on Meetup →</a></div>
-  </article>`).join('');
+   <div class="stub"><span>${esc(f.m)}</span><b>${esc(f.d)}</b><span>${esc(f.wd)}</span></div>
+   <div class="body"><h3>${esc(e.title)}</h3><p>${esc(f.t)}${e.location?' · '+esc(e.location):''}</p>
+   <a href="${esc(e.url||'https://www.meetup.com/miamibitcoinevents/events/')}">RSVP on Meetup →</a></div>
+  </article>`}).join('');
+ };
+ fetch('/api/events').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>render(j.events,j.month)).catch(()=>{
+  render(sample,'2026-12');
+  document.getElementById('mnote').textContent='Preview: showing events copied from Meetup on Dec 12. The live site pulls them automatically.';
+ });
 
  const links=[
-  {ic:'M',name:'Meetup',h:'Every event and RSVP',u:'https://www.meetup.com/miamibitcoinevents/'},
-  {ic:'X',name:'@BitcoinersMiami',h:'News and event drops on X',u:'https://x.com/BitcoinersMiami'},
-  {ic:'₿',name:'@buildermiami',h:'₿uilder Miami on X',u:'https://x.com/buildermiami'},
-  {ic:'BG',name:'Bitcoin Grove',h:'Host of BitDevs and ₿uilder Miami',u:'https://btcgrove.com'}
+  {ic:'M',name:'Meetup',h:'Full calendar, RSVPs and the newsletter',u:'https://www.meetup.com/miamibitcoinevents/'},
+  {ic:'L',name:'Luma',h:'Our events on Luma',u:'#',ph:1},
+  {ic:'OP',name:'Orange Pill App',h:'Meet Miami Bitcoiners on Orange Pill',u:'#',ph:1},
+  {ic:'X',name:'@BitcoinersMiami',h:'News and event drops on X',u:'https://x.com/BitcoinersMiami'}
  ];
  document.getElementById('links').innerHTML=links.map(c=>`
-  <a class="ln" href="${esc(c.u)}"><span class="ic">${esc(c.ic)}</span><div><b>${esc(c.name)}</b><span>${esc(c.h)}</span></div></a>`).join('');
+  <a class="ln" href="${esc(c.u)}"><span class="ic">${esc(c.ic)}</span><div><b>${esc(c.name)}</b><span${c.ph?' class="ph"':''}>${esc(c.ph?'Link needed':c.h)}</span></div></a>`).join('');
 
  document.getElementById('yr').textContent=new Date().getFullYear();
 
- const msg=document.getElementById('msg');
- document.getElementById('signup').addEventListener('submit',ev=>{
-  ev.preventDefault();
-  const v=document.getElementById('email').value.trim();
-  msg.textContent=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)?'Preview only: the form is not connected yet, so nothing was saved.':'Please enter a valid email address.';
- });
 }
 </script>
 </body>
