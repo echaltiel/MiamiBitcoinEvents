@@ -2,6 +2,13 @@
 // Reads the group's public Meetup iCal feed and returns this month's upcoming events as JSON.
 const FEED = 'https://www.meetup.com/miamibitcoinevents/events/ical/';
 const TZ = 'America/New_York';
+// Meetup's feed has no venue field, so known series get their usual venue here.
+const VENUES = [
+  [/timechain tuesday|coffee/i, "The Dock's coffee shop, 400 NW 26th St, Wynwood"],
+  [/happy hour|south beach/i, "Monty's, 300 Alton Rd, Miami Beach"],
+  [/uilder miami/i, 'The DOCK, 400 NW 26th St, Wynwood'],
+  [/socratic|bitdevs/i, '400 NW 26th St, Wynwood'],
+];
 
 function unfold(text) {
   return text.replace(/\r\n/g, '\n').replace(/\n[ \t]/g, '');
@@ -37,6 +44,10 @@ function parse(ics) {
       else if (name === 'LOCATION') ev.location = unescape(value);
       else if (name === 'URL') ev.url = value;
       else if (name === 'STATUS') ev.status = value;
+    }
+    if (!ev.location && ev.title) {
+      const v = VENUES.find(([re]) => re.test(ev.title));
+      if (v) ev.location = v[1];
     }
     if (ev.title && ev.start && ev.status !== 'CANCELLED') events.push(ev);
   }
