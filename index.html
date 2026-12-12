@@ -4,217 +4,225 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Miami Bitcoin Events</title>
-<meta name="claude:search" content="A bold, playful one-page website for a Miami Bitcoin meetup community. Full-bleed Bitcoin orange poster hero with a retro sunset, palm trees and a Bitcoin sun, a scrolling ticker, sticker badges, event tickets with RSVP links, the group's regular meetup series and social links. A live list of this month's events pulled from Meetup, links to Meetup, Luma and the Orange Pill App. Neo-brutalist style with chunky black outlines and hard shadows.">
+<meta name="claude:search" content="A scroll-driven, experiential one-page website for a Miami Bitcoin meetup community. Scrolling takes you through a day in Miami, from morning coffee to sunset happy hour to night-time dev meetups, while a Bitcoin sun sets and the sky changes colour. Ends with this month's events pulled live from Meetup as tickets and links to Meetup, Luma and the Orange Pill App. Bold neo-brutalist style.">
 <meta name="description" content="Miami Bitcoin Events: coffee, sunset happy hours, dev seminars and builder nights for Bitcoiners in Miami.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---o:#f7931a;--ink:#141010;--pink:#ff4f9a;--teal:#12b5b0;--sand:#fff4e6;
---bg:light-dark(#fff4e6,#141010);--fg:light-dark(#141010,#fff4e6);--soft:light-dark(#4a3b33,#d8c8b8);--card:light-dark(#fff,#221a17);--edge:light-dark(#141010,#fff4e6)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--o:#f7931a;--ink:#141010;--pink:#ff4f9a;--teal:#12b5b0;--sand:#fff4e6;--night:#160f2e;--gold:#ffd36b}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:76px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-height:1.02;margin:0 0 .35em;letter-spacing:-.01em}
-h2{font-size:clamp(34px,5.4vw,64px)}
-h3{font-size:21px}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--night);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-height:1;margin:0 0 .35em;letter-spacing:-.01em}
+h2{font-size:clamp(40px,7vw,96px)}
+h3{font-size:22px}
 a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
-.ph{background:color-mix(in srgb,var(--pink) 25%,transparent);border-bottom:2px dotted var(--pink);padding:0 .15em}
-.draft{background:var(--ink);color:var(--sand);font-size:14px;text-align:center;padding:8px 16px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border:3px solid var(--ink);border-radius:14px;background:var(--ink);color:var(--o);font:700 17px "Space Grotesk",sans-serif;text-decoration:none;cursor:pointer;box-shadow:5px 5px 0 var(--pink);transition:transform .12s,box-shadow .12s}
+.wrap{max-width:1240px;margin:0 auto;position:relative;z-index:2}
+.ph{background:color-mix(in srgb,var(--pink) 30%,transparent);border-bottom:2px dotted var(--pink);padding:0 .15em}
+.draft{position:relative;z-index:6;background:var(--ink);color:var(--sand);font-size:14px;text-align:center;padding:8px 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border:3px solid var(--ink);border-radius:14px;background:var(--ink);color:var(--o);font:700 17px "Space Grotesk",sans-serif;text-decoration:none;box-shadow:5px 5px 0 var(--pink);transition:transform .12s,box-shadow .12s}
 .btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--pink)}
-.btn.lite{background:var(--sand);color:var(--ink);box-shadow:5px 5px 0 var(--ink)}
-.btn:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.btn.lite{background:var(--sand);color:var(--ink);border-color:var(--sand);box-shadow:5px 5px 0 var(--o)}
+a:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 
-nav{position:sticky;top:0;z-index:5;background:var(--o);border-bottom:3px solid var(--ink);padding-inline:max(5vw,16px);color:var(--ink)}
-nav .wrap{display:flex;align-items:center;gap:20px;min-height:66px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;font:20px "Archivo Black",sans-serif;text-decoration:none;margin-right:auto}
-nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0}
-nav ul a{text-decoration:none;font:700 16px "Space Grotesk",sans-serif}
-nav ul a:hover{text-decoration:underline 3px}
-nav .btn{min-height:44px;padding:0 18px;box-shadow:4px 4px 0 var(--sand)}
-@media(max-width:720px){nav ul{display:none}}
+nav{position:sticky;top:0;z-index:5;padding:10px max(5vw,16px);display:flex;align-items:center;gap:16px;pointer-events:none}
+nav>*{pointer-events:auto}
+.logo{display:flex;align-items:center;gap:10px;font:19px "Archivo Black",sans-serif;text-decoration:none;margin-right:auto;background:var(--sand);border:3px solid var(--ink);border-radius:14px;padding:6px 14px 6px 8px;box-shadow:4px 4px 0 var(--ink)}
+nav .btn{min-height:46px;padding:0 18px}
+@media(max-width:520px){.logo span{display:none}.logo{padding:6px}}
 
-.hero{background:var(--o);color:var(--ink);position:relative;overflow:hidden;border-bottom:3px solid var(--ink)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:center;padding:clamp(36px,5vw,72px) max(5vw,16px) clamp(40px,5vw,72px)}
-.hero h1{font-size:clamp(46px,8.2vw,112px);line-height:.92;margin-bottom:20px}
-.hero h1 em{font-style:normal;display:inline-block;background:var(--ink);color:var(--o);padding:0 .14em;transform:rotate(-2deg);border-radius:8px}
-.hero p{font-size:clamp(17px,1.7vw,20px);max-width:32em;margin:0 0 28px;font-weight:500}
-.cta{display:flex;gap:16px;flex-wrap:wrap}
-.art{position:relative}
-.art svg{width:100%;height:auto;display:block;border:3px solid var(--ink);border-radius:28px;box-shadow:10px 10px 0 var(--ink);background:#ffd36b}
-.sticker{position:absolute;font:700 15px/1.1 "Space Grotesk",sans-serif;text-align:center;border:3px solid var(--ink);border-radius:50%;display:grid;place-items:center;box-shadow:4px 4px 0 var(--ink)}
-.s1{width:118px;height:118px;background:var(--pink);color:#fff;top:-20px;right:-10px;transform:rotate(12deg)}
-.s2{width:104px;height:104px;background:var(--teal);color:var(--ink);bottom:-24px;left:-14px;transform:rotate(-10deg)}
-@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.s1{right:6px}.s2{left:6px}}
+#sun{position:fixed;z-index:1;left:50%;top:0;width:min(46vw,380px);aspect-ratio:1;margin-left:calc(min(46vw,380px)/-2);pointer-events:none;will-change:transform}
+#sun svg{width:100%;height:100%;display:block}
 
-.ticker{background:var(--ink);color:var(--o);border-bottom:3px solid var(--ink);overflow:hidden;white-space:nowrap;font:22px "Archivo Black",sans-serif;padding:12px 0}
-.ticker div{display:inline-block;animation:run 38s linear infinite}
-.ticker span{margin:0 18px}.ticker i{font-style:normal;color:var(--pink)}
-@keyframes run{to{transform:translateX(-50%)}}
+.ch{position:relative;min-height:100vh;display:grid;align-items:center;padding:clamp(70px,10vw,140px) max(5vw,16px)}
+.ch.dark{color:var(--sand)}
+.c0{background:linear-gradient(var(--gold),#ffb347);min-height:calc(100vh - 40px);align-items:end;padding-bottom:clamp(40px,8vh,90px)}
+.c1{background:linear-gradient(#ffb347,var(--o))}
+.c2{background:linear-gradient(var(--o),#ff6f61 55%,var(--pink))}
+.c3{background:linear-gradient(var(--pink),#5a1f5e 45%,var(--night))}
+.c4{background:var(--night)}
+.c5{background:var(--night);min-height:auto}
+.c6{background:linear-gradient(var(--night),#0b3440);min-height:auto}
 
-.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,5vw,72px);align-items:start}
-.about .big{font:clamp(22px,2.4vw,30px)/1.25 "Space Grotesk",sans-serif;font-weight:700;margin:0 0 18px}
-.about .big b{background:var(--o);color:var(--ink);padding:0 .2em;border-radius:6px}
-.about p{color:var(--soft);font-size:17px;max-width:60ch}
-.count{display:inline-block;margin-top:10px;border:3px solid var(--edge);border-radius:18px;padding:14px 22px;box-shadow:6px 6px 0 var(--o);transform:rotate(-2deg)}
-.count b{display:block;font:clamp(44px,6vw,72px)/1 "Archivo Black",sans-serif;color:var(--o)}
-.count span{font-weight:600}
-.series{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.series div{background:var(--card);border:3px solid var(--edge);border-radius:20px;padding:20px 22px;box-shadow:6px 6px 0 var(--c)}
-.series div:nth-child(even){transform:rotate(1deg)}.series div:nth-child(odd){transform:rotate(-1deg)}
-.series small{display:inline-block;font:700 14px "Space Grotesk",sans-serif;background:var(--c);color:var(--ink);padding:2px 10px;border-radius:999px;margin-bottom:10px}
-.series p{margin:0;color:var(--soft);font-size:15px}
-@media(max-width:860px){.about .wrap{grid-template-columns:1fr}}
-@media(max-width:540px){.series{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(56px,11vw,160px);line-height:.88;margin:0 0 24px}
+.hero h1 span{display:block}
+.hero h1 em{font-style:normal;display:inline-block;background:var(--ink);color:var(--o);padding:0 .12em;border-radius:10px;transform:rotate(-2deg)}
+.hero p{font:500 clamp(18px,2vw,22px)/1.45 "Space Grotesk",sans-serif;max-width:30em;margin:0 0 26px}
+.cue{display:inline-flex;align-items:center;gap:12px;font:700 16px "Space Grotesk",sans-serif}
+.cue i{display:inline-block;width:30px;height:46px;border:3px solid var(--ink);border-radius:16px;position:relative}
+.cue i::after{content:"";position:absolute;left:50%;top:8px;width:6px;height:10px;margin-left:-3px;border-radius:3px;background:var(--ink);animation:cue 1.6s infinite}
+@keyframes cue{60%{transform:translateY(12px);opacity:0}}
 
-.events{background:var(--teal);color:var(--ink);border-block:3px solid var(--ink)}
-.events .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:30px}
-.events .head p{margin:0;font-weight:600}
-.tix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-.tk{display:grid;grid-template-columns:110px minmax(0,1fr);background:var(--sand);border:3px solid var(--ink);border-radius:18px;box-shadow:8px 8px 0 var(--ink);overflow:hidden}
+.clock{font:clamp(70px,16vw,220px)/.85 "Archivo Black",sans-serif;margin:0 0 18px;opacity:.95}
+.clock small{font-size:.32em;vertical-align:top;margin-left:.08em}
+.scene{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+.scene.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.scene.flip>:first-child{order:2}
+.card{background:var(--sand);color:var(--ink);border:3px solid var(--ink);border-radius:24px;padding:clamp(22px,3vw,36px);box-shadow:10px 10px 0 var(--ink)}
+.card small{display:inline-block;font:700 14px "Space Grotesk",sans-serif;background:var(--ink);color:var(--o);padding:3px 12px;border-radius:999px;margin-bottom:14px}
+.card p{font-size:17px;margin:0 0 10px}
+.card a{font:700 16px "Space Grotesk",sans-serif;text-decoration:underline 3px var(--pink);text-underline-offset:4px}
+.lede{font:700 clamp(20px,2.4vw,30px)/1.3 "Space Grotesk",sans-serif;max-width:22em;margin:0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:36px}
+.dark .card{box-shadow:10px 10px 0 var(--pink)}
+@media(max-width:820px){.scene,.scene.flip{grid-template-columns:1fr}.scene.flip>:first-child{order:0}.pair{grid-template-columns:1fr}}
+
+.mani{text-align:center}
+.mani p{font:clamp(34px,6.4vw,88px)/1.05 "Archivo Black",sans-serif;margin:0 0 .3em}
+.mani p:nth-child(3){color:var(--o)}
+.mani .small{font:500 clamp(18px,2vw,22px)/1.5 "Space Grotesk",sans-serif;max-width:34em;margin:30px auto 0;color:#d8c8f0}
+.count{display:inline-block;margin-top:34px;border:3px solid var(--sand);border-radius:20px;padding:16px 26px;box-shadow:8px 8px 0 var(--o);transform:rotate(-2deg)}
+.count b{display:block;font:clamp(48px,7vw,88px)/1 "Archivo Black",sans-serif;color:var(--o)}
+
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:34px}
+.head p{margin:0;color:#d8c8f0}
+.head .btn{box-shadow:5px 5px 0 var(--o);background:var(--sand);color:var(--ink);border-color:var(--sand)}
+.tix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.tk{display:grid;grid-template-columns:110px minmax(0,1fr);background:var(--sand);color:var(--ink);border:3px solid var(--ink);border-radius:18px;box-shadow:8px 8px 0 var(--o);overflow:hidden}
+.tk:nth-child(3n+2){box-shadow:8px 8px 0 var(--pink)}.tk:nth-child(3n){box-shadow:8px 8px 0 var(--teal)}
 .stub{background:var(--o);border-right:3px dashed var(--ink);display:grid;place-content:center;text-align:center;padding:14px 6px;line-height:1}
 .stub span{font:700 15px "Space Grotesk",sans-serif}
 .stub b{font:46px "Archivo Black",sans-serif;display:block;margin:4px 0}
 .tk .body{padding:18px 20px;display:flex;flex-direction:column;gap:6px}
 .tk h3{margin:0}
 .tk p{margin:0;font-size:15px;color:#4a3b33}
-.tk a{align-self:flex-start;margin-top:8px;font:700 16px "Space Grotesk",sans-serif;color:var(--ink);text-decoration:underline 3px var(--pink);text-underline-offset:4px;min-height:44px;display:flex;align-items:center}
-.events .note{font-size:14px;margin-top:22px}
+.tk a{align-self:flex-start;margin-top:6px;font:700 16px "Space Grotesk",sans-serif;text-decoration:underline 3px var(--pink);text-underline-offset:4px;min-height:44px;display:flex;align-items:center}
 @media(max-width:820px){.tix{grid-template-columns:1fr}}
 @media(max-width:420px){.tk{grid-template-columns:84px minmax(0,1fr)}.stub b{font-size:34px}}
 
-.join{background:var(--pink);color:var(--ink);border-bottom:3px solid var(--ink)}
-.join .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-.join p{font-size:18px;font-weight:500;max-width:34em;margin-bottom:26px}
-form{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
-input{flex:1 1 220px;min-height:52px;border:3px solid var(--ink);border-radius:14px;background:var(--sand);color:var(--ink);padding:0 18px;font:16px Inter,sans-serif}
-#msg{font-weight:600;min-height:1.5em;margin:12px 0 0}
-.join .ph{background:var(--sand)}
-.links{display:grid;gap:14px}
-.ln{display:flex;align-items:center;gap:16px;background:var(--sand);border:3px solid var(--ink);border-radius:16px;padding:14px 18px;text-decoration:none;box-shadow:5px 5px 0 var(--ink);transition:transform .12s}
-.ln:hover{transform:translate(-2px,-2px)}
-.ln .ic{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--ink);color:var(--o);font:18px "Archivo Black",sans-serif}
-.ln b{display:block;font-family:"Space Grotesk",sans-serif;font-size:18px}
-.ln span{font-size:15px;color:#4a3b33}
-@media(max-width:820px){.join .wrap{grid-template-columns:1fr}}
+.apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:10px}
+.app{display:flex;flex-direction:column;gap:10px;background:var(--sand);color:var(--ink);border:3px solid var(--ink);border-radius:20px;padding:22px;text-decoration:none;box-shadow:8px 8px 0 var(--o);transition:transform .15s}
+.app:hover{transform:translate(-3px,-3px) rotate(-1deg)}
+.app .ic{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;background:var(--ink);color:var(--o);font:20px "Archivo Black",sans-serif}
+.app b{font:700 20px "Space Grotesk",sans-serif}
+.app span{font-size:15px;color:#4a3b33}
+@media(max-width:900px){.apps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.apps{grid-template-columns:1fr}}
 
-footer{background:var(--ink);color:var(--sand);padding:40px max(5vw,16px)}
-footer .wrap{display:flex;gap:16px 32px;flex-wrap:wrap;justify-content:space-between;align-items:center}
-footer .bye{font:clamp(26px,4vw,44px) "Archivo Black",sans-serif;color:var(--o);margin:0;flex-basis:100%}
-footer p{margin:0;font-size:15px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ticker div{animation:none}.btn,.ln{transition:none}}
+footer{position:relative;z-index:2;background:#0b3440;color:var(--sand);padding:20px max(5vw,16px) 40px}
+footer .bye{font:clamp(44px,9vw,130px)/.9 "Archivo Black",sans-serif;color:var(--o);margin:0 0 28px}
+footer .row{display:flex;gap:12px 32px;flex-wrap:wrap;justify-content:space-between;font-size:15px}
+footer p{margin:0}
+
+.js .rv{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.l{transform:translateX(-60px)}.js .rv.r{transform:translateX(60px) rotate(3deg)}
+.js .rv.pop{transform:scale(.85) rotate(-4deg)}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.cue i::after{animation:none}#sun{display:none}.btn,.app{transition:none}}
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
 <div class="draft">Draft preview. Text highlighted <span class="ph">like this</span> is a placeholder to replace.</div>
 
+<div id="sun" aria-hidden="true">
+ <svg viewBox="0 0 200 200"><defs><clipPath id="sc"><circle cx="100" cy="100" r="96"/></clipPath></defs>
+  <g clip-path="url(#sc)"><rect width="200" height="200" fill="#f7931a"/><g fill="#ffb347" opacity=".55"><rect y="128" width="200" height="6"/><rect y="142" width="200" height="9"/><rect y="159" width="200" height="12"/><rect y="179" width="200" height="16"/></g></g>
+  <circle cx="100" cy="100" r="96" fill="none" stroke="#141010" stroke-width="4"/>
+  <path d="M86 52v96M102 52v11M102 137v11M80 64h38a17 17 0 0 1 0 34h-38m0 0h42a18 18 0 0 1 0 36h-42" stroke="#141010" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ </svg>
+</div>
+
 <nav>
- <div class="wrap">
-  <a class="logo" href="#top" aria-label="Miami Bitcoin Events home">
-   <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="#141010"/><path d="M14 10v16M17 10v2M17 24v2M13 12h7a3 3 0 0 1 0 6h-7m0 0h8a3.2 3.2 0 0 1 0 6.4h-8" stroke="#f7931a" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
-   Miami Bitcoin Events
-  </a>
-  <ul>
-   <li><a href="#events">Events</a></li>
-   <li><a href="#join">Where to RSVP</a></li>
-   <li><a href="#about">Who we are</a></li>
-  </ul>
-  <a class="btn" href="https://www.meetup.com/miamibitcoinevents/">Join on Meetup</a>
- </div>
+ <a class="logo" href="#top" aria-label="Miami Bitcoin Events home">
+  <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="#141010"/><path d="M14 10v16M17 10v2M17 24v2M13 12h7a3 3 0 0 1 0 6h-7m0 0h8a3.2 3.2 0 0 1 0 6.4h-8" stroke="#f7931a" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
+  <span>Miami Bitcoin Events</span>
+ </a>
+ <a class="btn" href="#events">This month</a>
 </nav>
 
-<header class="hero" id="top">
+<header class="ch c0 hero" id="top">
  <div class="wrap">
-  <div>
-   <h1>Bitcoin.<br>Miami.<br><em>In person.</em></h1>
-   <p>Morning coffee, sunset happy hours, dev seminars and builder nights. Real Bitcoiners, real conversations, all over Miami. Every experience level welcome.</p>
-   <div class="cta">
-    <a class="btn" href="#events">See this month's events</a>
-    <a class="btn lite" href="#join">Find us on Luma &amp; Orange Pill</a>
-   </div>
-  </div>
-  <div class="art">
-   <svg viewBox="0 0 560 440" role="img" aria-label="Retro Miami sunset poster: a striped orange Bitcoin sun setting over the ocean between two palm trees">
-    <defs>
-     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd36b"/><stop offset="1" stop-color="#ff8a5c"/></linearGradient>
-     <clipPath id="sunclip"><circle cx="280" cy="250" r="130"/></clipPath>
-    </defs>
-    <rect width="560" height="440" fill="url(#sky)"/>
-    <g clip-path="url(#sunclip)">
-     <rect x="140" y="110" width="280" height="300" fill="#f7931a"/>
-     <g fill="#ff8a5c"><rect x="140" y="268" width="280" height="8"/><rect x="140" y="286" width="280" height="11"/><rect x="140" y="306" width="280" height="14"/></g>
-    </g>
-    <circle cx="280" cy="250" r="130" fill="none" stroke="#141010" stroke-width="4"/>
-    <path d="M262 168v86M280 168v10M280 244v10M256 180h38a16 16 0 0 1 0 32h-38m0 0h42a17 17 0 0 1 0 34h-42" stroke="#141010" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect y="318" width="560" height="122" fill="#12b5b0"/>
-    <path d="M0 318h560" stroke="#141010" stroke-width="4"/>
-    <g stroke="#141010" stroke-width="4" stroke-linecap="round"><path d="M210 340h140M236 360h88M258 380h44"/></g>
-    <g stroke="#fff4e6" stroke-width="4" stroke-linecap="round" opacity=".8"><path d="M40 350h60M450 345h70M70 395h80M420 400h60"/></g>
-    <path d="M0 440v-26q140-22 280-6t280-4v36z" fill="#fff4e6" stroke="#141010" stroke-width="4"/>
-    <g fill="#141010">
-     <path d="M86 420q-6-120 30-232l10 3q-32 110-28 229z"/>
-     <path d="M120 190q-56-28-102 6 50-10 100 0zM120 190q-18-52-74-56 44 16 72 58zM120 190q28-48 82-42-48 8-78 46zM120 190q58-12 92 30-42-28-90-26zM120 190q4 50-30 86 20-44 26-86z"/>
-     <path d="M482 424q10-104-10-206l10-2q20 104 10 208z"/>
-     <path d="M476 218q-44-32-90-10 48-4 88 14zM476 218q-8-50-58-64 36 26 56 66zM476 218q32-40 82-28-46 2-80 32zM476 218q50 4 74 50-34-34-72-46z"/>
-    </g>
-   </svg>
-   <div class="sticker s1">Not a<br>"crypto"<br>group</div>
-   <div class="sticker s2">Every<br>level<br>welcome</div>
-  </div>
+  <h1><span class="rv">Bitcoin.</span><span class="rv" style="--d:.15s">Miami.</span><span class="rv" style="--d:.3s"><em>In person.</em></span></h1>
+  <p class="rv" style="--d:.45s">Spend a day with Miami's Bitcoiners. Coffee at sunrise, drinks at sunset, builders after dark. Every experience level welcome.</p>
+  <span class="cue rv" style="--d:.6s"><i></i>Scroll to start your day</span>
  </div>
 </header>
 
-<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+<section class="ch c1" id="morning">
+ <div class="wrap scene">
+  <div>
+   <p class="clock rv l">8<small>AM</small></p>
+   <p class="lede rv" style="--d:.1s">Start with coffee and Bitcoin talk before work.</p>
+  </div>
+  <div class="card rv r" style="--d:.2s">
+   <small>Every Tuesday · Wynwood</small>
+   <h3>Timechain Tuesdays</h3>
+   <p>Coffee and Bitcoin at The Dock, 400 NW 26th St. Grab a cup, pull up a chair, ask anything.</p>
+   <a href="https://www.meetup.com/miamibitcoinevents/events/">Next Tuesday on Meetup →</a>
+  </div>
+ </div>
+</section>
 
-<section class="band events" id="events">
+<section class="ch c2" id="sunset">
+ <div class="wrap scene flip">
+  <div>
+   <p class="clock rv r">5<small>PM</small></p>
+   <p class="lede rv" style="--d:.1s">The sun dips. South Beach fills up.</p>
+  </div>
+  <div class="card rv l" style="--d:.2s">
+   <small>3rd Tuesday · Miami Beach</small>
+   <h3>South Beach Bitcoin Happy Hour</h3>
+   <p>Sunset drinks by the water at Monty's, 300 Alton Rd. The easiest way to meet the community for the first time.</p>
+   <a href="https://www.meetup.com/miamibitcoinevents/events/">See the next one →</a>
+  </div>
+ </div>
+</section>
+
+<section class="ch c3 dark" id="night">
+ <div class="wrap">
+  <p class="clock rv">7<small>PM</small></p>
+  <p class="lede rv" style="--d:.1s">After dark, the builders come out.</p>
+  <div class="pair">
+   <div class="card rv" style="--d:.2s">
+    <small>Monthly · Wynwood</small>
+    <h3>Miami BitDevs</h3>
+    <p>A Socratic seminar on Bitcoin development. Bring questions, leave with more. Hosted by Bitcoin Grove.</p>
+   </div>
+   <div class="card rv" style="--d:.35s">
+    <small>Monthly · Wynwood</small>
+    <h3>₿uilder Miami</h3>
+    <p>Product, design and AI night for people building on Bitcoin. Hosted by Bitcoin Grove.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="ch c4 dark mani" id="about">
+ <div class="wrap">
+  <p class="rv">No "blockchain."</p>
+  <p class="rv" style="--d:.15s">No altcoin pitches.</p>
+  <p class="rv" style="--d:.3s">Just Bitcoin.</p>
+  <p class="small rv" style="--d:.45s">We're Bitcoiners here to talk Bitcoin, in person, all over Miami. Want to host a meetup or get yours in the monthly newsletter? Message an organizer on Meetup.</p>
+  <div class="count rv pop" style="--d:.6s"><b>1,500+</b>members on Meetup</div>
+ </div>
+</section>
+
+<section class="ch c5 dark" id="events">
  <div class="wrap">
   <div class="head">
    <div>
-    <h2 id="mhead">This month in<br>Miami Bitcoin</h2>
-    <p id="mnote">Pulled live from our Meetup calendar. Times are Eastern.</p>
+    <h2 class="rv" id="mhead">This month</h2>
+    <p class="rv" id="mnote" style="--d:.1s">Pulled live from our Meetup calendar. Times are Eastern.</p>
    </div>
-   <a class="btn" href="https://www.meetup.com/miamibitcoinevents/events/">Full calendar on Meetup</a>
+   <a class="btn rv" href="https://www.meetup.com/miamibitcoinevents/events/">Full calendar</a>
   </div>
   <div class="tix" id="tix"><p>Loading events…</p></div>
  </div>
 </section>
 
-<section class="band join" id="join">
+<section class="ch c6 dark" id="join">
  <div class="wrap">
-  <div>
-   <h2>Find us on every app.</h2>
-   <p>RSVP wherever you already are. Meetup also gets you the monthly newsletter: Miami meetups, the big Florida Bitcoin events, and the news worth knowing.</p>
-   <a class="btn" href="https://www.meetup.com/miamibitcoinevents/">Join on Meetup</a>
-  </div>
-  <div class="links" id="links"></div>
+  <h2 class="rv">Pick your app.<br>Pull up.</h2>
+  <p class="lede rv" style="--d:.1s;margin-bottom:34px">RSVP wherever you already are. Meetup also gets you the monthly newsletter.</p>
+  <div class="apps" id="apps"></div>
  </div>
 </section>
-
-<section class="band about" id="about">
- <div class="wrap">
-  <div>
-   <h2>Bitcoiners here to talk Bitcoin.</h2>
-   <div class="count"><b>1,500+</b><span>members on Meetup</span></div>
-  </div>
-  <div>
-   <p class="big">No "blockchain." No altcoin pitches. Just <b>Bitcoin</b>, good people and the best sunsets in Florida.</p>
-   <p>Miami Bitcoin Events is the in-person home for Bitcoiners in Miami. Want to host a meetup, or get yours into the monthly newsletter? Message an organizer on Meetup.</p>
-   <div class="series" id="series"></div>
-  </div>
- </div>
-</section>
-
-
-
 
 <footer>
- <div class="wrap">
-  <p class="bye">See you at sunset.</p>
+ <p class="bye rv">See you<br>at sunset.</p>
+ <div class="row">
   <p>© <span id="yr">2026</span> Miami Bitcoin Events · MiamiBitcoinEvents.com</p>
   <p>Contact: <span class="ph">hello@miamibitcoinevents.com</span></p>
  </div>
@@ -223,17 +231,26 @@ footer p{margin:0;font-size:15px}
 <script>
 {
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const words=['Coffee & Bitcoin','Sunset happy hour','Socratic seminars','Builder nights','Stack sats','Run a node','Wynwood','South Beach','Self-custody'];
- const row=words.map(w=>`<span>${esc(w)}</span><i>₿</i>`).join('');
- document.getElementById('tick').innerHTML=row+row;
 
- const series=[
-  {n:'Timechain Tuesdays',w:'Weekly · 8 AM · Wynwood',d:'Coffee and Bitcoin talk before work.',c:'var(--o)'},
-  {n:'South Beach Happy Hour',w:'3rd Tuesday · sunset',d:'Drinks by the water with the community.',c:'var(--pink)'},
-  {n:'Miami BitDevs',w:'Monthly · Wynwood',d:'A Socratic seminar on Bitcoin development, hosted by Bitcoin Grove.',c:'var(--teal)'},
-  {n:'₿uilder Miami',w:'Monthly · Wynwood',d:'Product, design and AI night for builders, hosted by Bitcoin Grove.',c:'#ffd36b'}
- ];
- document.getElementById('series').innerHTML=series.map(x=>`<div style="--c:${x.c}"><small>${esc(x.w)}</small><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p></div>`).join('');
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+ const watch=root=>root.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));
+ watch(document);
+
+ const sun=document.getElementById('sun');
+ let ticking=false;
+ const move=()=>{
+  ticking=false;
+  const max=document.documentElement.scrollHeight-innerHeight;
+  const p=Math.min(1,Math.max(0,scrollY/(max*.55||1)));
+  const vh=innerHeight,sz=sun.offsetWidth;
+  const y=vh*.12+p*(vh*1.05);
+  const s=1+p*.35;
+  sun.style.transform=`translateY(${y}px) scale(${s})`;
+  sun.style.opacity=String(Math.max(0,1-Math.max(0,p-.75)*4)*.9);
+ };
+ addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(move)}},{passive:true});
+ addEventListener('resize',move);
+ move();
 
  const sample=[
   {start:'2026-12-15T08:00',title:'Timechain Tuesdays - Coffee & Bitcoin',location:"The Dock's coffee shop, 400 NW 26th St, Miami",url:'https://www.meetup.com/miamibitcoinevents/events/317579310/'},
@@ -249,31 +266,33 @@ footer p{margin:0;font-size:15px}
   return{m:MON[m-1],d,wd,t:`${hh}${mi?':'+String(mi).padStart(2,'0'):''} ${h<12?'AM':'PM'}`}};
  const tix=document.getElementById('tix');
  const render=(list,month)=>{
-  if(month){const[y,m]=month.split('-').map(Number);document.getElementById('mhead').innerHTML=`${MONTH[m-1]} in<br>Miami Bitcoin`;}
+  if(month){const m=+month.split('-')[1];document.getElementById('mhead').textContent=`${MONTH[m-1]} in Miami`;}
   if(!list.length){tix.innerHTML='<p>No events posted for this month yet. Check the full calendar on Meetup.</p>';return}
-  tix.innerHTML=list.map(e=>{const f=fmt(e.start);return`
-  <article class="tk">
+  tix.innerHTML=list.map((e,i)=>{const f=fmt(e.start);return`
+  <article class="tk rv ${i%2?'r':'l'}" style="--d:${(i%2)*.12}s">
    <div class="stub"><span>${esc(f.m)}</span><b>${esc(f.d)}</b><span>${esc(f.wd)}</span></div>
    <div class="body"><h3>${esc(e.title)}</h3><p>${esc(f.t)}${e.location?' · '+esc(e.location):''}</p>
    <a href="${esc(e.url||'https://www.meetup.com/miamibitcoinevents/events/')}">RSVP on Meetup →</a></div>
   </article>`}).join('');
+  watch(tix);
  };
  fetch('/api/events').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>render(j.events,j.month)).catch(()=>{
   render(sample,'2026-12');
-  document.getElementById('mnote').textContent='Preview: showing events copied from Meetup on Dec 12. The live site pulls them automatically.';
+  document.getElementById('mnote').textContent='Preview: events copied from Meetup on Dec 12. The live site pulls them automatically.';
  });
 
- const links=[
+ const apps=[
   {ic:'M',name:'Meetup',h:'Full calendar, RSVPs and the newsletter',u:'https://www.meetup.com/miamibitcoinevents/'},
   {ic:'L',name:'Luma',h:'Our events on Luma',u:'#',ph:1},
-  {ic:'OP',name:'Orange Pill App',h:'Meet Miami Bitcoiners on Orange Pill',u:'#',ph:1},
+  {ic:'OP',name:'Orange Pill App',h:'Meet Miami Bitcoiners',u:'#',ph:1},
   {ic:'X',name:'@BitcoinersMiami',h:'News and event drops on X',u:'https://x.com/BitcoinersMiami'}
  ];
- document.getElementById('links').innerHTML=links.map(c=>`
-  <a class="ln" href="${esc(c.u)}"><span class="ic">${esc(c.ic)}</span><div><b>${esc(c.name)}</b><span${c.ph?' class="ph"':''}>${esc(c.ph?'Link needed':c.h)}</span></div></a>`).join('');
+ const ap=document.getElementById('apps');
+ ap.innerHTML=apps.map((c,i)=>`
+  <a class="app rv pop" style="--d:${i*.1}s" href="${esc(c.u)}"><span class="ic">${esc(c.ic)}</span><b>${esc(c.name)}</b><span${c.ph?' class="ph"':''}>${esc(c.ph?'Link needed':c.h)}</span></a>`).join('');
+ watch(ap);
 
  document.getElementById('yr').textContent=new Date().getFullYear();
-
 }
 </script>
 </body>
