@@ -49,3 +49,8 @@ The very bottom of the page, under "See you at sunset."
 The small logo in the top bar (shown at about 48 px, so keep it bold and simple).
 
 > 16-bit retro pixel art icon, crisp hard-edged pixels, no anti-aliasing, limited palette of Bitcoin orange #F7931A, dark tiki wood #3B2418, sand #FFF4E6, hot pink #FF4F9A. A bold, simple tiki mask whose mouth or forehead forms the Bitcoin ₿ symbol, centered, thick dark outline, readable at very small sizes, on a transparent background. No text, no letters, no words, no watermark.
+
+## 8. share.png: 1200 × 630 (about 1.9:1)
+The preview picture that shows when someone shares the site link on X, iMessage, WhatsApp and similar apps. The real logo can be added on top later.
+
+> 16-bit retro pixel art, SNES-era video game look, crisp hard-edged pixels, no anti-aliasing, limited palette of Bitcoin orange #F7931A, hot pink #FF4F9A, turquoise #12B5B0, sand #FFF4E6, golden yellow #FFD36B, bamboo tan #C8945A, dark tiki wood #3B2418. A wide banner of a Miami tiki beach club at golden hour: a thatched tiki bar on the left, palm trees, a turquoise ocean, and a big orange sun with a subtle Bitcoin ₿ symbol on the right. Leave a calm, simple area in the center for a logo. No text, no letters, no words, no watermark.

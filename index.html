@@ -6,6 +6,16 @@
 <title>Miami Bitcoin Events</title>
 <meta name="claude:search" content="A retro pixel-art, tiki beach club style website for a Miami Bitcoin meetup community. Scrolling takes you through a day at the beach club, from morning coffee to sunset happy hour to a neon tiki lounge at night, with large pixel-art scenes and chunky retro signs. Ends with this month's events pulled live from Meetup as tickets and links to Meetup, Luma and the Orange Pill App.">
 <meta name="description" content="Miami Bitcoin Events: coffee, sunset happy hours, dev seminars and builder nights for Bitcoiners in Miami.">
+<meta name="theme-color" content="#3b2418">
+<link rel="canonical" href="https://miamibitcoinevents.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://miamibitcoinevents.com/">
+<meta property="og:title" content="Miami Bitcoin Events">
+<meta property="og:description" content="Coffee at sunrise, drinks at sunset, builders after dark. In-person Bitcoin events all over Miami.">
+<meta property="og:image" content="https://miamibitcoinevents.com/art/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@BitcoinersMiami">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%233b2418'/%3E%3Ctext x='8' y='13' font-size='13' text-anchor='middle' fill='%23f7931a' font-family='monospace' font-weight='bold'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=VT323&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -115,11 +125,26 @@ footer .row{display:flex;gap:12px 32px;flex-wrap:wrap;justify-content:space-betw
 footer .bye{font:clamp(40px,7vw,96px)/1 "Pixelify Sans",monospace;color:var(--o);margin:0;padding:36px max(5vw,16px) 0}
 footer p{margin:0}
 
+.rail{position:fixed;z-index:4;right:max(1.5vw,10px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;list-style:none;margin:0;padding:0}
+.rail a{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-height:40px;text-decoration:none;font:20px VT323,monospace;color:var(--sand)}
+.rail a span{background:var(--wood);padding:0 8px;opacity:0;transition:opacity .2s}
+.rail a i{width:16px;height:16px;background:var(--sand);border:3px solid var(--wood);flex:none}
+.rail a:hover span,.rail a.on span{opacity:1}
+.rail a.on i{background:var(--o);transform:scale(1.25)}
+@media(max-width:900px){.rail{display:none}}
+.badge{display:inline-block;align-self:flex-start;font:20px VT323,monospace;background:var(--pink);color:var(--sand);padding:0 8px}
+.badge.today{background:var(--teal);color:var(--wood)}
+.subs{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:30px}
+.subs p{margin:0;color:#d8c8f0;font-size:15px}
+.subs code{font:18px VT323,monospace;color:var(--gold);overflow-wrap:anywhere}
+.btn.ghost{background:transparent;color:var(--sand);border-color:var(--sand);box-shadow:4px 4px 0 var(--o)}
+@media(max-width:600px){.hero{min-height:auto;padding-top:56vw}.hero>.slot{bottom:auto;height:62vw}.hero .sign{margin:0 12px 24px}.ch{padding-block:64px}.clock{font-size:64px}.btn{font-size:19px}.cue{display:none}nav .btn{padding:0 14px}}
 .js .rv{opacity:0;transform:translateY(32px);transition:opacity .6s steps(6),transform .6s steps(6);transition-delay:var(--d,0s)}
 .js .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.cue{animation:none}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Miami Bitcoin Events","url":"https://miamibitcoinevents.com/","sameAs":["https://www.meetup.com/miamibitcoinevents/","https://x.com/BitcoinersMiami"]}</script>
 </head>
 <body>
 
@@ -132,6 +157,16 @@ footer p{margin:0}
  </a>
  <a class="btn" href="#events">This month</a>
 </nav>
+
+<ul class="rail" id="rail" aria-label="Jump through the day">
+ <li><a href="#top"><span>Welcome</span><i></i></a></li>
+ <li><a href="#morning"><span>8 AM coffee</span><i></i></a></li>
+ <li><a href="#sunset"><span>5 PM sunset</span><i></i></a></li>
+ <li><a href="#night"><span>7 PM builders</span><i></i></a></li>
+ <li><a href="#about"><span>Who we are</span><i></i></a></li>
+ <li><a href="#events"><span>This month</span><i></i></a></li>
+ <li><a href="#join"><span>RSVP</span><i></i></a></li>
+</ul>
 
 <header class="hero" id="top">
  <div class="slot" data-art="hero.png" data-label="ART SLOT 1: hero.png&#10;1920 × 1080 (16:9)&#10;Beach club in the morning"></div>
@@ -219,6 +254,11 @@ footer p{margin:0}
    <a class="btn rv" href="https://www.meetup.com/miamibitcoinevents/events/">Full calendar</a>
   </div>
   <div class="tix" id="tix"><p>Loading events…</p></div>
+  <noscript><p><a href="https://www.meetup.com/miamibitcoinevents/events/">See upcoming events on Meetup</a></p></noscript>
+  <div class="subs rv">
+   <a class="btn ghost" href="webcal://www.meetup.com/miamibitcoinevents/events/ical/">Add all events to my calendar</a>
+   <p>Works with Apple, Google and Outlook calendars. Or copy the feed: <code>https://www.meetup.com/miamibitcoinevents/events/ical/</code></p>
+  </div>
  </div>
 </section>
 
@@ -268,18 +308,23 @@ footer p{margin:0}
   const wd=DAY[new Date(Date.UTC(y,m-1,d)).getUTCDay()],hh=h%12||12;
   return{m:MON[m-1],d,wd,t:`${hh}${mi?':'+String(mi).padStart(2,'0'):''} ${h<12?'AM':'PM'}`}};
  const tix=document.getElementById('tix');
+ const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+ const now=new Date(),today=ymd(now),wk=ymd(new Date(now.getFullYear(),now.getMonth(),now.getDate()+7));
+ const badge=st=>{const d=st.slice(0,10);return d===today?'<span class="badge today">Today</span>':d<=wk?'<span class="badge">This week</span>':''};
  const render=(list,month)=>{
   if(month){const m=+month.split('-')[1];document.getElementById('mhead').textContent=`${MONTH[m-1]} in Miami`;}
   if(!list.length){tix.innerHTML='<p>No events posted for this month yet. Check the full calendar on Meetup.</p>';return}
   tix.innerHTML=list.map((e,i)=>{const f=fmt(e.start);return`
   <article class="tk rv" style="--d:${(i%2)*.12}s">
    <div class="stub"><span>${esc(f.m)}</span><b>${esc(f.d)}</b><span>${esc(f.wd)}</span></div>
-   <div class="body"><h3>${esc(e.title)}</h3><p>${esc(f.t)}${e.location?' · '+esc(e.location):''}</p>
+   <div class="body">${badge(e.start)}<h3>${esc(e.title)}</h3><p>${esc(f.t)}${e.location?' · '+esc(e.location):''}</p>
    <a href="${esc(e.url||'https://www.meetup.com/miamibitcoinevents/events/')}">RSVP →</a></div>
   </article>`}).join('');
   watch(tix);
  };
  fetch('/api/events').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>render(j.events,j.month)).catch(()=>{
+  if(location.hostname.endsWith('miamibitcoinevents.com')||location.hostname.endsWith('vercel.app')){
+   tix.innerHTML='<p>Events are taking a nap. <a href="https://www.meetup.com/miamibitcoinevents/events/">See them on Meetup</a>.</p>';return}
   render(sample,'2026-12');
   document.getElementById('mnote').textContent='Preview: events copied from Meetup on Dec 12. The live site pulls them automatically.';
  });
@@ -294,6 +339,10 @@ footer p{margin:0}
  ap.innerHTML=apps.map((c,i)=>`
   <a class="app pf rv" style="--d:${i*.1}s" href="${esc(c.u)}"><span class="ic">${esc(c.ic)}</span><b>${esc(c.name)}</b><span${c.ph?' class="ph"':''}>${esc(c.ph?'Link needed':c.h)}</span></a>`).join('');
  watch(ap);
+
+ const rl=[...document.querySelectorAll('#rail a')];
+ const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){rl.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
+ rl.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));if(t)ro.observe(t)});
 
  document.getElementById('yr').textContent=new Date().getFullYear();
 }
