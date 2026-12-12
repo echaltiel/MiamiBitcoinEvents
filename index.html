@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Miami Bitcoin Events</title>
-<meta name="claude:search" content="A retro pixel style website for a Miami Bitcoin meetup community, built around a pixel wordmark logo in hot pink, orange and green on cream and pixel-art event covers of Miami sunsets and neon skylines. Scrolling moves through a day in Miami: morning coffee, sunset happy hour on South Beach, builders at night, then this month's events pulled live from Meetup as tickets and links to Meetup, Luma and the Orange Pill App.">
+<meta name="claude:search" content="A retro pixel style website for a Miami Bitcoin meetup community, built around a pixel wordmark logo in hot pink, orange and green on cream and pixel-art event covers of Miami sunsets and neon skylines. Scrolling moves through a day in Miami: morning coffee, sunset happy hour on South Beach, builders at night, then this month's events pulled live from the group's Luma calendar as tickets, and a section asking visitors to follow the calendar on Luma.">
 <meta name="description" content="Miami Bitcoin Events: coffee, sunset happy hours, dev seminars and builder nights for Bitcoiners in Miami.">
 <meta name="theme-color" content="#1b1446">
 <link rel="canonical" href="https://miamibitcoinevents.com/">
@@ -121,16 +121,27 @@ nav .btn{min-height:44px;padding:0 18px;font-size:16px}
 @media(max-width:420px){.tk{grid-template-columns:82px minmax(0,1fr)}.stub b{font-size:32px}}
 
 .apps-s{background:var(--cream)}
+.move{margin:22px 0 0;font-size:16px;color:#3b3466}.move a{font-weight:800;text-decoration:underline 3px var(--pink);text-underline-offset:4px}
+.luma{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.steps{list-style:none;margin:0 0 30px;padding:0;display:grid;gap:12px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:16px;align-items:center;background:#fff;padding:16px 18px;box-shadow:inset 0 0 0 4px var(--ink)}
+.steps li::before{content:counter(s);grid-row:span 2;width:52px;height:52px;display:grid;place-items:center;background:var(--pink);color:#fff;font:700 26px Silkscreen,sans-serif}
+.steps b{font:800 20px Rubik,sans-serif}.steps span{font-size:16px;color:#3b3466}
+.cta.left{justify-content:flex-start}
+.btn.big{min-height:62px;font-size:20px;padding:0 30px;text-align:center}
+.still{font-size:15px;color:#3b3466;margin:18px 0 0}
+.also .small{font:800 15px Rubik,sans-serif;margin:0 0 12px;color:#3b3466}
+.fcta{margin:18px 0 8px}
+@media(max-width:860px){.luma{grid-template-columns:1fr}}
+.luma h2.dsp{font-size:clamp(32px,4.4vw,56px)}
 .apps-s .dsp{color:var(--pink)}
 .apps-s .lead{font-size:19px;margin:0 0 30px;max-width:32em}
-.apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.app{display:flex;flex-direction:column;gap:6px;padding:22px;text-decoration:none;background:#fff;box-shadow:inset 0 0 0 4px var(--ink)}
+.apps{display:grid;gap:14px}
+.app{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:14px;align-items:center;padding:14px 18px;text-decoration:none;background:#fff;box-shadow:inset 0 0 0 4px var(--ink)}
 .app:hover{background:#fff4d6}
-.app .ic{width:52px;height:52px;display:grid;place-items:center;background:var(--ink);color:var(--sun);font:700 18px Silkscreen,sans-serif;margin-bottom:6px}
-.app b{font:800 21px Rubik,sans-serif}
+.app .ic{grid-row:span 2;width:52px;height:52px;display:grid;place-items:center;background:var(--ink);color:var(--sun);font:700 18px Silkscreen,sans-serif}
+.app b{font:800 18px Rubik,sans-serif}
 .app span{font-size:15px;color:#3b3466}
-@media(max-width:900px){.apps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:460px){.apps{grid-template-columns:1fr}}
 
 footer{background:var(--navy);color:#e9dcff;text-align:center}
 footer .bye{color:var(--orange);font-size:clamp(30px,6vw,76px);padding:56px 16px 8px;margin:0}
@@ -161,8 +172,8 @@ footer .meta p{margin:0}
 <header class="top">
  <nav>
   <a class="brand" href="#top" aria-label="Miami Bitcoin Events home"><img src="art/icon.png" alt=""><span><i>Miami</i> <b>Bitcoin</b> Events</span></a>
-  <div class="links"><a href="#morning">The day</a><a href="#events">This month</a><a href="#join">RSVP</a></div>
-  <a class="btn px" href="https://www.meetup.com/miamibitcoinevents/">Join on Meetup</a>
+  <div class="links"><a href="#morning">The day</a><a href="#events">This month</a><a href="#join">Why Luma</a></div>
+  <a class="btn pink px" href="https://luma.com/miamibitcoinevents">Follow on Luma</a>
  </nav>
 </header>
 
@@ -173,16 +184,17 @@ footer .meta p{margin:0}
  <li><a href="#night"><span>7 PM builders</span><i></i></a></li>
  <li><a href="#about"><span>Who we are</span><i></i></a></li>
  <li><a href="#events"><span>This month</span><i></i></a></li>
- <li><a href="#join"><span>RSVP</span><i></i></a></li>
+ <li><a href="#join"><span>Why Luma</span><i></i></a></li>
 </ul>
 
 <section class="hero" id="top">
  <h1 class="slot logo rv" data-art="main.png" data-label="Logo"><span style="position:absolute;left:-9999px">Miami Bitcoin Events</span></h1>
- <p class="rv" style="--d:.1s">Coffee at sunrise. Drinks at sunset. Builders after dark. In-person Bitcoin events all over Miami, and every level is welcome.</p>
+ <p class="rv" style="--d:.1s">Coffee at sunrise. Drinks at sunset. Builders after dark. In-person Bitcoin events all over Miami, open to every level.</p>
  <div class="cta rv" style="--d:.2s">
+  <a class="btn pink px" href="https://luma.com/miamibitcoinevents">Follow our Luma calendar</a>
   <a class="btn px" href="#events">See this month's events</a>
-  <a class="btn pink px" href="#morning">Spend a day with us ↓</a>
  </div>
+  <p class="move rv" style="--d:.3s">We're moving from Meetup to Luma. <a href="#join">Here's why</a>.</p>
 </section>
 <div class="stripes" aria-hidden="true"></div>
 
@@ -195,7 +207,7 @@ footer .meta p{margin:0}
     <span class="tag">Every Tuesday · Wynwood</span>
     <h3>Timechain Tuesdays</h3>
     <p>Coffee and Bitcoin at The Dock, 400 NW 26th St. Grab a cup, pull up a chair, ask anything.</p>
-    <a href="https://www.meetup.com/miamibitcoinevents/events/">Next Tuesday →</a>
+    <a href="#events">See the next date →</a>
    </div>
   </div>
  </div>
@@ -210,7 +222,7 @@ footer .meta p{margin:0}
     <span class="tag">3rd Tuesday · Miami Beach</span>
     <h3>South Beach Bitcoin Happy Hour</h3>
     <p>Sunset drinks by the water at Monty's, 300 Alton Rd. The easiest way to meet the community for the first time.</p>
-    <a href="https://www.meetup.com/miamibitcoinevents/events/">See the next one →</a>
+    <a href="https://luma.com/miamibitcoinevents">RSVP on Luma →</a>
    </div>
   </div>
  </div>
@@ -241,8 +253,8 @@ footer .meta p{margin:0}
   <p class="dsp l1 rv">No "blockchain."</p>
   <p class="dsp l2 rv" style="--d:.1s">No altcoin pitches.</p>
   <p class="dsp l3 rv" style="--d:.2s">Just Bitcoin.</p>
-  <p class="body rv">We're Bitcoiners here to talk Bitcoin, in person, all over Miami. Want to host a meetup or get yours in the monthly newsletter? Message an organizer on Meetup.</p>
-  <div class="count px rv"><b>1,500+</b>members on Meetup</div>
+  <p class="body rv">We're Bitcoiners here to talk Bitcoin, in person, all over Miami. Want to host a meetup or get yours in the newsletter? Message us on Luma.</p>
+  <div class="count px rv"><b>1,500+</b>Bitcoiners in the group</div>
  </div>
 </section>
 <div class="stripes" aria-hidden="true"></div>
@@ -252,30 +264,45 @@ footer .meta p{margin:0}
   <div class="head">
    <div>
     <h2 class="dsp pop rv" id="mhead">This month</h2>
-    <p class="rv" id="mnote">Pulled live from our Meetup calendar. Times are Eastern.</p>
+    <p class="rv" id="mnote">Pulled live from our Luma calendar. Times are Eastern.</p>
    </div>
-   <a class="btn px rv" href="https://www.meetup.com/miamibitcoinevents/events/">Full calendar</a>
+   <a class="btn pink px rv" href="https://luma.com/miamibitcoinevents">Follow on Luma</a>
   </div>
   <div class="tix" id="tix"><p>Loading events…</p></div>
-  <noscript><p><a href="https://www.meetup.com/miamibitcoinevents/events/">See upcoming events on Meetup</a></p></noscript>
+  <noscript><p><a href="https://luma.com/miamibitcoinevents">See upcoming events on Luma</a></p></noscript>
   <div class="subs rv">
-   <a class="btn pink px" href="webcal://www.meetup.com/miamibitcoinevents/events/ical/">Add all events to my calendar</a>
-   <p>Works with Apple, Google and Outlook. Or copy the feed: <code>https://www.meetup.com/miamibitcoinevents/events/ical/</code></p>
+   <a class="btn px" href="webcal://api.lu.ma/ics/get?entity=calendar&amp;id=cal-Twl5Y8bNHWDMVMo">Add all events to my calendar</a>
+   <p>Works with Apple, Google and Outlook, and updates by itself.</p>
   </div>
  </div>
 </section>
 
 <section class="ch apps-s" id="join">
- <div class="wrap">
-  <h2 class="dsp rv">Pick your app</h2>
-  <p class="lead rv">RSVP wherever you already are. Joining on Meetup also gets you the monthly newsletter.</p>
-  <div class="apps" id="apps"></div>
+ <div class="wrap luma">
+  <div>
+   <h2 class="dsp rv">We're moving to Luma</h2>
+   <p class="lead rv">All our events now live on one Luma calendar. Follow it once and you're set.</p>
+   <ol class="steps">
+    <li class="px rv"><b>Follow the calendar</b><span>One tap, no new app needed.</span></li>
+    <li class="px rv" style="--d:.08s"><b>Get every new event by email</b><span>Coffee, happy hours, BitDevs and more, as soon as they're posted.</span></li>
+    <li class="px rv" style="--d:.16s"><b>RSVP in one tap</b><span>Add it to your calendar and get a reminder before it starts.</span></li>
+   </ol>
+   <div class="cta left rv">
+    <a class="btn pink px big" href="https://luma.com/miamibitcoinevents">Follow Miami Bitcoin Events on Luma</a>
+   </div>
+   <p class="still rv">Still on Meetup? We'll keep posting there during the move, but new events show up on Luma first.</p>
+  </div>
+  <div class="also rv">
+   <p class="small">Also find us on</p>
+   <div class="apps" id="apps"></div>
+  </div>
  </div>
 </section>
 
 <footer>
  <div class="stripes" aria-hidden="true"></div>
  <p class="dsp pop bye rv">See you at sunset</p>
+ <p class="fcta"><a class="btn pink px" href="https://luma.com/miamibitcoinevents">Follow on Luma</a></p>
  <div class="slot art opt" data-art="footer.png" data-label="Art slot: footer.png&#10;1920 × 640, beach at night"></div>
  <div class="meta">
   <p>© <span id="yr">2026</span> Miami Bitcoin Events · MiamiBitcoinEvents.com</p>
@@ -302,10 +329,10 @@ footer .meta p{margin:0}
  watch(document);
 
  const sample=[
-  {start:'2026-12-15T08:00',title:'Timechain Tuesdays - Coffee & Bitcoin',location:"The Dock's coffee shop, 400 NW 26th St, Wynwood",url:'https://www.meetup.com/miamibitcoinevents/events/317579310/'},
-  {start:'2026-12-15T17:00',title:'South Beach Miami Bitcoin Happy Hour',location:"Monty's, 300 Alton Rd, Miami Beach",url:'https://www.meetup.com/miamibitcoinevents/events/316651331/'},
-  {start:'2026-12-16T18:30',title:'₿uilder Miami',location:'The DOCK, 400 NW 26th St, Wynwood',url:'https://www.meetup.com/miamibitcoinevents/events/317748657/'},
-  {start:'2026-12-22T08:00',title:'Timechain Tuesdays - Coffee & Bitcoin',location:"The Dock's coffee shop, 400 NW 26th St, Wynwood",url:'https://www.meetup.com/miamibitcoinevents/events/317671754/'}
+  {start:'2026-12-15T08:00',title:'Timechain Tuesdays - Coffee & Bitcoin',location:"The Dock's coffee shop, 400 NW 26th St, Wynwood",url:'https://www.meetup.com/miamibitcoinevents/events/317579310/',source:'meetup'},
+  {start:'2026-12-15T17:00',title:'South Beach Miami Bitcoin Happy Hour',location:"Monty's Sunset - South Beach, 300 Alton Rd, Miami Beach",url:'https://luma.com/wauv1943',source:'luma'},
+  {start:'2026-12-16T18:30',title:'₿uilder Miami',location:'The DOCK, 400 NW 26th St, Wynwood',url:'https://www.meetup.com/miamibitcoinevents/events/317748657/',source:'meetup'},
+  {start:'2026-12-22T08:00',title:'Timechain Tuesdays - Coffee & Bitcoin',location:"The Dock's coffee shop, 400 NW 26th St, Wynwood",url:'https://www.meetup.com/miamibitcoinevents/events/317671754/',source:'meetup'}
  ];
  const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
  const MONTH=['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -319,27 +346,26 @@ footer .meta p{margin:0}
  const badge=st=>{const d=st.slice(0,10);return d===today?'<span class="badge today">Today</span>':d<=wk?'<span class="badge">This week</span>':''};
  const render=(list,mo)=>{
   if(mo){const m=+mo.split('-')[1];document.getElementById('mhead').textContent=`${MONTH[m-1]} in Miami`;}
-  if(!list.length){tix.innerHTML='<p>No events posted for this month yet. Check the full calendar on Meetup.</p>';return}
+  if(!list.length){tix.innerHTML='<p>No events posted for this month yet. Follow us on Luma to hear first.</p>';return}
   tix.innerHTML=list.map((e,i)=>{const f=fmt(e.start);return`
   <article class="tk px rv" style="--d:${(i%2)*.1}s">
    <div class="stub"><span>${esc(f.m)}</span><b>${esc(f.d)}</b><span>${esc(f.wd)}</span></div>
    <div class="body">${badge(e.start)}<h3>${esc(e.title)}</h3><p>${esc(f.t)}${e.location?' · '+esc(e.location):''}</p>
-   <a href="${esc(e.url||'https://www.meetup.com/miamibitcoinevents/events/')}">RSVP on Meetup →</a></div>
+   <a href="${esc(e.url||'https://luma.com/miamibitcoinevents')}">RSVP on ${e.source==='meetup'?'Meetup':'Luma'} →</a></div>
   </article>`}).join('');
   watch(tix);
  };
  fetch('/api/events').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>render(j.events,j.month)).catch(()=>{
   if(location.hostname.endsWith('miamibitcoinevents.com')||location.hostname.endsWith('vercel.app')){
-   tix.innerHTML='<p>Events are taking a nap. <a href="https://www.meetup.com/miamibitcoinevents/events/">See them on Meetup</a>.</p>';return}
+   tix.innerHTML='<p>Events are taking a nap. <a href="https://luma.com/miamibitcoinevents">See them on Luma</a>.</p>';return}
   render(sample,'2026-12');
-  document.getElementById('mnote').textContent='Preview: events copied from Meetup on Dec 12. The live site pulls them automatically.';
+  document.getElementById('mnote').textContent='Preview: sample events from Dec 12. The live site pulls them from Luma automatically.';
  });
 
  const apps=[
-  {ic:'M',name:'Meetup',h:'Full calendar, RSVPs and the newsletter',u:'https://www.meetup.com/miamibitcoinevents/'},
-  {ic:'L',name:'Luma',h:'Our events on Luma',u:'#',ph:1},
   {ic:'OP',name:'Orange Pill',h:'Meet Miami Bitcoiners',u:'#',ph:1},
-  {ic:'X',name:'@BitcoinersMiami',h:'News and event drops on X',u:'https://x.com/BitcoinersMiami'}
+  {ic:'X',name:'@BitcoinersMiami',h:'News and event drops',u:'https://x.com/BitcoinersMiami'},
+  {ic:'M',name:'Meetup',h:'Our old home, for now',u:'https://www.meetup.com/miamibitcoinevents/'}
  ];
  const ap=document.getElementById('apps');
  ap.innerHTML=apps.map((c,i)=>`
