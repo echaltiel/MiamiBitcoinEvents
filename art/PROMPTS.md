@@ -13,8 +13,8 @@ Paste one prompt per image into your image AI. Every prompt already includes the
 
 ---
 
-## 1. hero.png: 1920 × 1080 (16:9)
-The first screen. A text sign sits over the lower-left area, so keep that area simple.
+## 1. hero.png: not needed anymore
+The hero and the logo will both use the Meetup group's main image (send it as main.png or main.jpg). This prompt is kept only in case you want an alternate background later.
 
 > 16-bit retro pixel art, SNES-era video game look, crisp hard-edged pixels, no anti-aliasing, limited palette of Bitcoin orange #F7931A, hot pink #FF4F9A, turquoise #12B5B0, sand #FFF4E6, golden yellow #FFD36B, bamboo tan #C8945A, dark tiki wood #3B2418. Wide view of a Miami tiki beach club in bright morning light: a thatched-roof tiki bar on white sand, bamboo stools, palm trees, a turquoise ocean, and the Miami skyline small in the distance. A big round orange sun in the sky with a subtle Bitcoin ₿ symbol in it. Keep the lower left third calm, open sand and sky with little detail, because a sign will sit there. Cheerful, inviting, vacation game title-screen feel. No text, no letters, no words, no watermark.
 
@@ -45,8 +45,8 @@ The very bottom of the page, under "See you at sunset."
 
 > 16-bit retro pixel art, SNES-era video game look, crisp hard-edged pixels, no anti-aliasing, limited palette of night purple #160F2E, Bitcoin orange #F7931A, hot pink #FF4F9A, turquoise #12B5B0, golden yellow #FFD36B, dark tiki wood #3B2418. A wide, calm Miami beach at night: a row of tiki torches with flickering flames along the sand, gentle turquoise waves, palm silhouettes, a crescent moon and pixel stars, and the faint glow of the city on the horizon. Peaceful end-of-the-night mood, panoramic banner composition. No text, no letters, no words, no watermark.
 
-## 7. logo.png: 1024 × 1024 (1:1), transparent background
-The small logo in the top bar (shown at about 48 px, so keep it bold and simple).
+## 7. logo.png: not needed anymore
+The logo will be the Meetup group's main image. This prompt is kept only in case you want a small pixel icon version later.
 
 > 16-bit retro pixel art icon, crisp hard-edged pixels, no anti-aliasing, limited palette of Bitcoin orange #F7931A, dark tiki wood #3B2418, sand #FFF4E6, hot pink #FF4F9A. A bold, simple tiki mask whose mouth or forehead forms the Bitcoin ₿ symbol, centered, thick dark outline, readable at very small sizes, on a transparent background. No text, no letters, no words, no watermark.
 

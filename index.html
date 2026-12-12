@@ -50,6 +50,8 @@ nav .btn{min-height:44px;font-size:19px}
 /* art slots: show a labelled placeholder until the image file exists */
 .slot{position:relative;background:repeating-linear-gradient(45deg,#ffffff14 0 12px,#00000010 12px 24px),var(--teal);display:grid;place-items:center;overflow:hidden;min-height:120px}
 .slot img{width:100%;height:100%;object-fit:cover}
+.hero>.slot{background:var(--wood)}
+.hero>.slot img{object-fit:contain}
 .slot:not(.has)::after{content:attr(data-label);font:22px/1.2 VT323,monospace;color:var(--sand);text-align:center;padding:12px;white-space:pre-line;text-shadow:2px 2px 0 var(--wood)}
 .slot.has::after{content:none}
 
@@ -152,7 +154,7 @@ footer p{margin:0}
 
 <nav>
  <a class="logo" href="#top" aria-label="Miami Bitcoin Events home">
-  <span class="slot pf" data-art="logo.png" data-label=""></span>
+  <span class="slot pf" data-art="main" data-label=""></span>
   <span>Miami Bitcoin Events</span>
  </a>
  <a class="btn" href="#events">This month</a>
@@ -169,7 +171,7 @@ footer p{margin:0}
 </ul>
 
 <header class="hero" id="top">
- <div class="slot" data-art="hero.png" data-label="ART SLOT 1: hero.png&#10;1920 × 1080 (16:9)&#10;Beach club in the morning"></div>
+ <div class="slot" data-art="main" data-label="MAIN IMAGE: the Meetup group's main image&#10;(same file as the logo)&#10;main.png or main.jpg"></div>
  <div class="sign pf rv">
   <h1>Bitcoin.<br>Miami.<br><em>Beach club.</em></h1>
   <p>Spend a day with Miami's Bitcoiners. Coffee at sunrise, drinks at sunset, builders after dark. Every experience level welcome.</p>
@@ -288,7 +290,9 @@ footer p{margin:0}
   const img=new Image();
   img.alt='';
   img.onload=()=>{s.classList.add('has');s.prepend(img)};
-  img.src='art/'+s.dataset.art;
+  const names=/\./.test(s.dataset.art)?[s.dataset.art]:['png','jpg','webp'].map(x=>s.dataset.art+'.'+x);
+  img.onerror=()=>{names.shift();if(names.length)img.src='art/'+names[0]};
+  img.src='art/'+names[0];
  });
 
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
