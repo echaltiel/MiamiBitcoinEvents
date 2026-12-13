@@ -12,3 +12,9 @@ test('homepage server-renders discoverable events and safe JSON without requirin
 test('all series pages render with unique canonicals and safe empty states',()=>{
  for(const s of SERIES){const html=page(s,[],true);assert.ok(html.includes(`href="https://miamibitcoinevents.com/${s.slug}"`));assert.ok(html.includes('next date will be announced'));assert.equal((html.match(/<h1>/g)||[]).length,1);}
 });
+test('series covers and follow links match the event organizer',()=>{
+ for(const s of SERIES){
+  const html=page(s,[],true),calendar=s.organizer==='Bitcoin Grove'?'https://luma.com/bitcoingrove':'https://luma.com/miamibitcoinevents';
+  assert.ok(html.includes(`src="/art/${s.cover}"`));assert.ok(html.includes(`property="og:image" content="https://miamibitcoinevents.com/art/${s.cover}"`));assert.ok(html.includes(`data-track="follow_series" href="${calendar}"`));
+ }
+});
