@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=9541c586">
+<link rel="stylesheet" href="/style.css?v=a38f1d67">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Miami Bitcoin Events","url":"https://miamibitcoinevents.com/","logo":"https://miamibitcoinevents.com/art/main.png","description":"Free, in-person Bitcoin meetups and events in Miami, Florida.","areaServed":{"@type":"City","name":"Miami"},"sameAs":["https://luma.com/miamibitcoinevents","https://www.meetup.com/miamibitcoinevents/"]}</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -258,8 +258,8 @@
   const WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
   tix.innerHTML=list.map((e,i)=>{const f=fmt(e.start),l=label(e.start),[y,m,d]=e.start.slice(0,10).split('-').map(Number),wd=WD[new Date(Date.UTC(y,m-1,d)).getUTCDay()],lu=e.source!=='meetup';return`
   <article class="ev px rv ${kind(e.title)}" style="--d:${(i%3)*.06}s">
-   <div class="eh"><span class="ed">${wd}<b>${f.m} ${f.d}</b></span>${l?`<span class="badge${l==='Today'?' today':''}">${l}</span>`:''}</div>
-   <div class="eb"><p class="et">${esc(f.t)}</p><h3>${esc(clean(e.title))}</h3>${e.location?`<p class="el">${esc(e.location)}</p>`:''}
+   <div class="eh"><span class="dn">${f.d}</span><span class="dm"><b>${f.m}</b>${wd}</span><span class="er">${l?`<span class="badge${l==='Today'?' today':''}">${l}</span>`:''}<span class="tm">${esc(f.t)}</span></span></div>
+   <div class="eb"><h3>${esc(clean(e.title))}</h3>${e.location?`<p class="el">${esc(e.location)}</p>`:''}
    <a class="btn px ${lu?'pink':''} sm" href="${esc(tag(e.url||LUMA,'list'))}">${rsvp(e)}</a></div>
   </article>`}).join('');
   watch(tix);

@@ -461,3 +461,15 @@ h2.dsp{font-size:clamp(36px,5.2vw,68px)}
  nav .links.open a{padding:16px 18px;font-size:18px;border-top:2px dashed rgba(27,20,70,.15)}
  nav .links.open .lg{display:inline}nav .links.open .sm{display:none}
 }
+/* v13: date header fills the card: big day number, month + weekday, time on the right */
+.ev{container-type:inline-size}
+.ev .eh{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:0 12px;padding:10px 18px 10px 16px}
+.ev .dn{font:400 clamp(52px,21cqi,92px)/.9 Righteous,Rubik,sans-serif;letter-spacing:-.02em}
+.ev .dm{display:flex;flex-direction:column;font:800 clamp(12px,3.6cqi,15px)/1.15 Rubik,sans-serif;text-transform:uppercase;letter-spacing:.07em}
+.ev .dm b{font:400 clamp(24px,9cqi,38px)/1 Righteous,Rubik,sans-serif;letter-spacing:.02em}
+.ev .er{justify-self:end;display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right}
+.ev .tm{font:400 clamp(20px,7.5cqi,32px)/1 Righteous,Rubik,sans-serif;white-space:nowrap}
+.ev .badge{align-self:flex-end}
+.ev .eb{padding-top:14px}
+.ev .badge{white-space:nowrap;font-size:clamp(10px,3.6cqi,12px);padding:4px 7px}
+@container (max-width:300px){.ev .eh{gap:0 8px;padding-inline:12px}.ev .tm{font-size:20px}.ev .dm{letter-spacing:.04em}}
