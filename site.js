@@ -17,13 +17,13 @@
  const fmt=st=>{const[y,m,d]=st.slice(0,10).split('-').map(Number),[h,mi]=st.slice(11,16).split(':').map(Number);return{d,m:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1],wd:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(Date.UTC(y,m-1,d)).getUTCDay()],t:`${h%12||12}${mi?':'+String(mi).padStart(2,'0'):''} ${h<12?'AM':'PM'}`};};
  const now=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return`${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;};
  const card=e=>{const f=fmt(e.start),s=series(e.title),u=url(e.url),lu=/^https:\/\/(luma\.com|lu\.ma)\//.test(u),title=esc(e.title.replace(/\s+-\s+/,': '));return`<article class="ev ${s?.key||''}"><div class="eh"><span class="dn">${f.d}</span><span class="dm"><b>${f.m.toUpperCase()}</b>${f.wd}</span><span class="er">${f.t}</span></div><div class="eb"><div class="event-meta"><span>${s?.area||'Miami'}</span><span>${s?.key==='dev'?'Bitcoin Grove':'Miami Bitcoin Events'}</span></div><h3>${s?`<a href="/${s.slug}">${title}</a>`:title}</h3><p class="el">${esc(e.location||'See event page for location')}</p><div class="card-links"><a class="btn ${lu?'pink':''}" data-track="rsvp_${s?.slug||'event'}" href="${esc(u)}">RSVP on ${lu?'Luma':'Meetup'}</a>${e.location?`<a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(e.location)}" aria-label="Map for ${title}">Map</a>`:''}</div></div></article>`;};
- let all=[],filter='upcoming',limit=6;
+ let all=[],filter='month',limit=6;
  const more=document.getElementById('more-events');
  const render=()=>{
   const current=now(),month=current.slice(0,7),[y,m]=month.split('-').map(Number),next=new Date(Date.UTC(y,m,1)).toISOString().slice(0,7);
   const live=all.filter(e=>(e.end||e.start)>=current);
-  const selected=live.filter(e=>filter==='upcoming'||e.start.startsWith(filter==='month'?month:next));
-  tix.innerHTML=selected.length?selected.slice(0,limit).map(card).join(''):'<p class="empty">No dates announced for this selection yet. Try “Up next” or follow our Luma calendar for announcements.</p>';
+  const selected=live.filter(e=>e.start.startsWith(filter==='month'?month:next));
+  tix.innerHTML=selected.length?selected.slice(0,limit).map(card).join(''):'<p class="empty">No dates announced for this selection yet. Check the other month or follow our Luma calendar for announcements.</p>';
   more.hidden=selected.length<=limit;
   document.getElementById('event-count').textContent=selected.length?`${Math.min(limit,selected.length)} of ${selected.length} upcoming events`:'No announced dates';
   const first=live[0],box=document.getElementById('next-events');

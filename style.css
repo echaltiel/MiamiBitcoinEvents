@@ -101,3 +101,11 @@ header.top{border-bottom:4px solid var(--hot);box-shadow:0 4px 0 var(--sun)}
 /* Keep the navigation action quieter than the primary hero CTA. */
 .top .nav-cta{background:transparent;color:var(--ink);border:2px solid var(--ink);clip-path:none;box-shadow:none;min-height:44px;padding:9px 16px;font-size:14px;transition:background .15s,color .15s}
 .top .nav-cta:hover{background:var(--ink);color:var(--cream);transform:none}
+
+/* Bigger, balanced date and time across each ticket header. */
+.ev .eh{padding:20px 22px;gap:14px;min-height:112px;align-items:center}
+.ev .dn{font-size:64px;letter-spacing:-.04em;line-height:1}
+.ev .dm{font-size:16px;line-height:1.35}
+.ev .dm b{font-size:21px;letter-spacing:.04em}
+.ev .er{font-size:24px;line-height:1.15;letter-spacing:-.03em;margin-left:auto}
+@media(max-width:380px){.ev .eh{padding:18px 16px;gap:10px;min-height:104px}.ev .dn{font-size:56px}.ev .dm{font-size:14px}.ev .dm b{font-size:18px}.ev .er{font-size:22px}}
