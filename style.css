@@ -124,10 +124,16 @@ header.top{border-bottom:4px solid var(--hot);box-shadow:0 4px 0 var(--sun)}
 @media(max-width:600px){.crew-select{padding:30px 0}.crew-caption{font-size:13px;margin-bottom:20px}.crew-lineup{grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr);gap:8px}.crew-plus{font-size:28px}.crew-logo{height:130px;padding:12px}.crew-logo img{width:100%;height:106px}.grove-crew .crew-logo img{height:100px;width:90px}.crew-name{font-size:12px;min-height:54px;gap:4px;padding:8px 6px}.crew-name>span{display:none}.crew-invite{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.crew-card{transition:none}.crew-card:hover,.crew-card:focus-visible{transform:none}}
 
-/* Platform choices stay with their organizer; Luma is the primary route. */
-.crew-platforms{padding:14px 14px 6px;display:flex;flex-direction:column;align-items:stretch;gap:6px}
-.crew-recommended{font-size:11px;font-weight:600;color:#a70f56;line-height:1.4}
-.crew-luma{display:flex;justify-content:center;align-items:center;gap:8px;min-height:44px;background:var(--pink);color:white;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 3px 0 #95124e}
-.crew-luma:hover{background:#b70f58}.crew-meetup{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;font-size:13px;color:var(--soft)}
+/* Platform choices: matched arcade controls with a clear primary action. */
+.crew-platforms{padding:16px;display:flex;flex-direction:column;align-items:stretch;gap:12px}
+.crew-recommended{align-self:center;font-size:10px;font-weight:700;color:#a70f56;line-height:1.4;letter-spacing:.025em;background:#fce4ef;padding:4px 8px;border-radius:3px;margin-bottom:-4px}
+.crew-luma,.crew-meetup{display:flex;justify-content:center;align-items:center;gap:9px;min-height:50px;padding:10px 12px;font-weight:700;font-size:15px;text-decoration:none;line-height:1.2;transition:background .15s,transform .15s;position:relative}
+.crew-luma{background:var(--pink);color:white;box-shadow:inset 0 -4px 0 #95124e,inset 0 3px 0 #ff64ab;clip-path:polygon(0 5px,5px 5px,5px 0,calc(100% - 5px) 0,calc(100% - 5px) 5px,100% 5px,100% calc(100% - 5px),calc(100% - 5px) calc(100% - 5px),calc(100% - 5px) 100%,5px 100%,5px calc(100% - 5px),0 calc(100% - 5px))}
+.crew-luma img{width:22px;height:22px;flex:none;background:white;border-radius:4px}
+.crew-meetup{color:var(--ink);background:var(--cream);border:2px solid var(--ink);box-shadow:0 3px 0 #211a4325}
+.crew-arrow{width:12px;height:2px;background:currentColor;position:relative;flex:none;margin-left:auto}.crew-arrow:after{content:'';position:absolute;right:0;top:-3px;width:6px;height:6px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg)}
+.crew-luma:hover{background:#b70f58}.crew-meetup:hover{background:#eee7d7}.crew-luma:active,.crew-meetup:active{transform:translateY(2px)}
+.crew-luma:focus-visible{outline:none;background:#a50d50;box-shadow:inset 0 0 0 3px var(--sun),inset 0 -5px 0 #95124e}
 .crew-card:hover{transform:none;box-shadow:5px 5px 0 var(--crew-accent)}
-@media(max-width:600px){.crew-platforms{padding:12px 8px 4px;gap:5px}.crew-recommended{font-size:10px}.crew-luma{font-size:14px}.crew-meetup{font-size:12px}}
+@media(max-width:600px){.crew-platforms{padding:12px 9px 15px;gap:10px}.crew-recommended{font-size:9px;padding:4px 5px}.crew-luma,.crew-meetup{font-size:14px;gap:6px;padding:10px 9px;min-height:48px}.crew-luma img{width:18px;height:18px}.crew-arrow{width:10px}}
+@media(prefers-reduced-motion:reduce){.crew-luma,.crew-meetup{transition:none}.crew-luma:active,.crew-meetup:active{transform:none}}
