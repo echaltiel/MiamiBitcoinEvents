@@ -54,3 +54,46 @@ header.top{border-bottom:4px solid var(--hot);box-shadow:0 4px 0 var(--sun)}
 .hero-actions p a{text-decoration-thickness:1px;text-underline-offset:3px}
 @media(max-width:600px){.hero-simple{grid-template-areas:"title" "art" "actions";row-gap:0}.hero-simple .hero-logo{margin-bottom:22px}}
 @media(max-width:600px) and (max-height:720px){.hero-simple .hero-logo{margin-bottom:16px}}
+
+/* Visual meetup picker: short labels, large targets, playful pixel accents. */
+.game-grid{border:0;gap:16px}
+.game-grid .series-card{--card-accent:var(--hot);background:#fffdf5;border:2px solid var(--ink);padding:22px 18px 18px;gap:10px;text-align:center;align-items:center;position:relative;box-shadow:5px 5px 0 var(--card-accent);transition:transform .18s,box-shadow .18s}
+.game-grid .coffee-card{--card-accent:var(--sun)}
+.game-grid .code-card{--card-accent:#53d5d1}
+.game-grid .build-card{--card-accent:#bca2ed}
+.meetup-sprite,.meetup-glyph{height:120px;width:100%;display:flex;justify-content:center;align-items:end;margin-bottom:8px;background:linear-gradient(transparent 65%,var(--card-accent) 65%);border-bottom:3px solid var(--ink)}
+.meetup-sprite img{width:118px;height:118px;object-fit:contain;transition:transform .18s}
+.meetup-glyph{font:62px/1.8 Righteous,monospace;color:var(--ink);align-items:center}
+.game-grid .series-card h3{font-size:27px}
+.game-grid .series-card p{font-size:14px;line-height:1.45}
+.game-grid .series-tag{font-size:11px;color:var(--soft)}
+.game-grid .series-bottom{width:100%;padding-top:12px;margin-top:auto;font-size:12px}
+.game-grid .series-card:hover,.game-grid .series-card:focus-visible{transform:translate(-3px,-4px);box-shadow:8px 9px 0 var(--card-accent)}
+.game-grid .series-card:hover img{transform:translateY(-5px)}
+.hero-players img{transition:transform .2s}
+.hero-players:hover .main-player{transform:translateY(-7px) rotate(-3deg)}
+.ev{transition:transform .18s,box-shadow .18s}
+.ev:hover{transform:translateY(-3px);box-shadow:0 7px 0 #0002}
+.section{padding-block:64px}
+.follow-strip{margin-top:28px}
+.faq-layout>div>p{margin-top:12px;color:var(--soft)}
+@media(max-width:600px){.section{padding-block:44px}.game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.game-grid .series-card{padding:14px 10px;gap:8px;border:2px solid var(--ink)}.game-grid .series-card h3{font-size:23px}.game-grid .series-card p{font-size:12px}.game-grid .series-tag{font-size:9px;letter-spacing:.02em}.game-grid .series-bottom{font-size:11px;display:block}.meetup-sprite,.meetup-glyph{height:98px}.meetup-sprite img{width:96px;height:96px}.meetup-glyph{font-size:48px}.platform-layout{gap:22px}.platform-layout h2{margin:0 0 12px}.final-cta{padding-block:40px}}
+@media(prefers-reduced-motion:reduce){.hero-players:hover .main-player,.game-grid .series-card:hover,.game-grid .series-card:focus-visible,.game-grid .series-card:hover img,.ev:hover{transform:none}}
+
+/* Character selection screen. Every player is a real platform shortcut. */
+.arcade{background-color:var(--navy);background-image:radial-gradient(ellipse at 50% 30%,#54265055,transparent 65%),linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:auto,32px 32px,32px 32px;color:var(--cream);border-block:6px solid var(--hot)}
+.arcade-heading{text-align:center;margin-bottom:32px}.arcade-label{font:700 12px/1.5 monospace;letter-spacing:.14em;color:var(--sun)}.arcade-heading h2{margin:12px 0}.arcade-heading p{margin:auto;color:var(--lilac)}
+.player-select{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
+.player-card{--player-color:var(--hot);display:flex;flex-direction:column;align-items:center;text-align:center;background:#282043;border:3px solid var(--player-color);box-shadow:6px 6px 0 #08051c;padding:22px;text-decoration:none;position:relative;transition:transform .18s,box-shadow .18s;color:var(--cream);min-width:0}
+.meetup-player{--player-color:var(--sun)}.calendar-player{--player-color:#53d5d1;padding:0}
+.player-badge{font:700 11px/1.5 monospace;letter-spacing:.07em;color:var(--player-color);min-height:17px}
+.player-stage{display:flex;align-items:end;justify-content:center;width:100%;height:200px;margin:16px 0 22px;border-bottom:4px solid var(--player-color);background:repeating-linear-gradient(0deg,transparent 0 15px,#ffffff05 15px 16px),radial-gradient(ellipse at bottom,#78619a55,transparent 72%)}
+.player-stage img{height:192px;width:192px;object-fit:contain;filter:drop-shadow(5px 0 #0004);transition:transform .18s;image-rendering:pixelated}
+.player-card h3,.calendar-player b{font:30px/1.2 Righteous,sans-serif}.player-card p{color:var(--lilac);font-size:14px;margin-top:8px}
+.player-action{display:block;background:var(--player-color);color:var(--ink);font-weight:700;font-size:15px;padding:12px;width:100%;margin-top:22px;box-shadow:0 4px 0 #0005}.player-action span{margin-left:8px}
+.player-card:hover,.player-card:focus-visible,.calendar-player:focus-within{transform:translateY(-5px);box-shadow:6px 11px 0 #08051c}.player-card:hover img,.calendar-player:focus-within img{transform:translateY(-6px)}
+.calendar-player summary{display:flex;flex-direction:column;gap:0;padding:22px;background:none;border:0;color:var(--cream);width:100%}.calendar-player summary:before{content:'AUTO-SYNC';font:700 11px/1.5 monospace;letter-spacing:.07em;color:var(--player-color)}.calendar-player summary:after{content:'Select calendar +';position:static;display:block;background:var(--player-color);color:var(--ink);font-size:15px;font-weight:700;padding:12px;width:100%;margin-top:22px;box-shadow:0 4px 0 #0005}.calendar-player[open] summary:after{content:'Close −'}.calendar-player summary span span{font-size:14px;color:var(--lilac);margin-top:8px}.calendar-player>div{border:0;background:#352951;color:var(--cream);text-align:left;width:100%;padding:18px}.calendar-player>div a{display:block;margin:0 0 14px;padding:6px 0}.calendar-player>div p{color:var(--lilac);font-size:12px}
+.arcade-extra{text-align:center;max-width:none;margin-top:32px;font-size:14px;color:var(--lilac)}.arcade-extra a{color:var(--sun);font-weight:600}.arcade-extra>span{display:block;font-size:12px;margin-top:4px}
+@media(max-width:800px){.player-select{gap:16px}.player-card{padding:16px}.calendar-player{padding:0}.calendar-player summary{padding:16px}.player-stage{height:155px}.player-stage img{width:148px;height:148px}.player-action,.calendar-player summary:after{font-size:13px;padding:12px 6px}.player-card h3,.calendar-player b{font-size:26px}.player-badge,.calendar-player summary:before{font-size:10px}}
+@media(max-width:600px){.player-select{grid-template-columns:1fr;gap:22px;max-width:360px;margin:auto}.player-card{padding:20px}.calendar-player{padding:0}.calendar-player summary{padding:20px}.player-stage{height:160px;margin:12px 0 16px}.player-stage img{width:156px;height:156px}.player-action,.calendar-player summary:after{font-size:15px;margin-top:18px}.player-card h3,.calendar-player b{font-size:28px}.arcade-label{font-size:11px}.player-badge,.calendar-player summary:before{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.player-card,.player-stage img{transition:none}.player-card:hover,.player-card:focus-visible,.calendar-player:focus-within,.player-card:hover img,.calendar-player:focus-within img{transform:none}}
