@@ -196,3 +196,7 @@ header.top{border-bottom:4px solid var(--hot);box-shadow:0 4px 0 var(--sun)}
 /* Restore the original Summit pixel logo with sponsor lockup. */
 .summit-pixel-logo{width:min(900px,100%);margin:0 auto 36px}.summit-pixel-logo img{width:100%;height:auto;object-fit:contain}
 @media(max-width:600px){.summit-pixel-logo{margin-bottom:24px}}
+
+/* A compact visual invitation to the Summit. */
+.summit-compact{padding-block:48px}.summit-compact>.wrap{max-width:900px}.summit-compact .summit-pixel-logo{width:min(680px,100%);margin:0 auto 26px}.summit-poster{display:block;border:2px solid #ffffff25;box-shadow:6px 6px 0 #ff8a0040}.summit-poster img{width:100%;height:auto}.summit-booking{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:26px}.summit-booking p{margin:0}.summit-booking strong{display:block;font-size:23px;color:var(--sun)}.summit-booking span{display:block;font-size:15px;color:var(--cream);margin-top:3px}.summit-booking .btn{flex-shrink:0;min-width:170px}
+@media(max-width:600px){.summit-compact{padding-block:30px}.summit-compact .summit-pixel-logo{margin-bottom:18px}.summit-booking{display:grid;gap:16px;margin-top:22px;text-align:center}.summit-booking strong{font-size:22px}.summit-booking span{font-size:14px}.summit-booking .btn{width:100%;min-height:50px}}
