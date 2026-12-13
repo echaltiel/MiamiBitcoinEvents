@@ -345,3 +345,10 @@ nav .links{margin-right:0;gap:28px}
  .players li:has(.chr.has) .pl{padding-right:calc(clamp(64px,9.4vh,92px) + 34px)}
  .chr{height:calc(100% + 22px);right:14px}
 }
+/* v7: room for the characters' heads between buttons */
+.players li:has(.chr.has) + li:has(.chr.has){margin-top:28px}
+@media(min-width:881px){.players li:has(.chr.has) + li:has(.chr.has){margin-top:clamp(30px,4vh,36px)}.players{gap:0}}
+@media(max-width:880px){.players{gap:0}}
+@media(min-width:881px){.players li:has(.chr.has) + li:has(.chr.has){margin-top:clamp(40px,5.4vh,46px)}}
+@media(max-width:880px){.chr{height:calc(100% + 12px)}}
+@media(max-width:599px){.hero{padding-block:12px 24px}.hgrid{gap:14px}.hero h1.logo{width:min(44vw,172px)}.cyp{padding-block:18px}}
