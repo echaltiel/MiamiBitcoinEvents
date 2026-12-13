@@ -1,8 +1,16 @@
 {
   "cleanUrls": true,
-  "rewrites": [{ "source": "/", "destination": "/api/page" }],
+  "rewrites": [
+    { "source": "/", "destination": "/api/page" },
+    { "source": "/:s(timechain-tuesdays|south-beach-bitcoin-happy-hour|miami-bitdevs|builder-miami)", "destination": "/api/series?s=:s" }
+  ],
+  "redirects": [
+    { "source": "/page", "destination": "/", "permanent": true },
+    { "source": "/page.html", "destination": "/", "permanent": true }
+  ],
   "functions": { "api/page.js": { "includeFiles": "page.html" } },
   "headers": [
-    { "source": "/art/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }
+    { "source": "/art/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] },
+    { "source": "/style.css", "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" }] }
   ]
 }
