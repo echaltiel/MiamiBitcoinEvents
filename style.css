@@ -352,3 +352,39 @@ nav .links{margin-right:0;gap:28px}
 @media(min-width:881px){.players li:has(.chr.has) + li:has(.chr.has){margin-top:clamp(40px,5.4vh,46px)}}
 @media(max-width:880px){.chr{height:calc(100% + 12px)}}
 @media(max-width:599px){.hero{padding-block:12px 24px}.hgrid{gap:14px}.hero h1.logo{width:min(44vw,172px)}.cyp{padding-block:18px}}
+/* v8: phones and in-between widths */
+@media(max-width:520px){
+ .players li:has(.chr.has) .pl.rec{padding-top:8px}
+ .players li:has(.chr.has) .pr{position:static;font-size:10px;padding:4px 6px}
+ .pl{column-gap:12px;gap:12px}
+}
+@media(max-width:400px){.pl b{font-size:17px}.players li:has(.chr.has) .pr{font-size:9px;padding:4px 5px;letter-spacing:0}}
+@media(min-width:521px) and (max-width:880px){
+ .hgrid{max-width:620px;margin:0 auto}
+ .pl{min-height:68px}.pl b{font-size:21px}
+ .pl .pi{width:52px;height:52px}
+ .chr{height:calc(100% + 16px)}
+ .players li:has(.chr.has) .pl{padding-right:110px}
+ .players li:has(.chr.has) + li:has(.chr.has){margin-top:32px}
+}
+@media(max-width:520px){.players li:has(.chr.has) .pl{padding-right:98px}}
+@media(min-width:881px) and (max-width:1023px){
+ .hgrid{grid-template-columns:1fr;max-width:640px;margin:0 auto;text-align:center}
+ .hero{min-height:0;padding-block:22px 34px}
+ .hero h1.logo{width:260px}
+ .nx{max-width:none}
+ .cyp{text-align:left}
+}
+@media(max-width:350px){.pl b{font-size:15.5px}.pl .yr{display:none}.players li:has(.chr.has) .pl{padding-right:92px}}
+@media(max-width:400px){
+ .pl.rec .pr{display:inline-block}
+ .players li:has(.chr.has) .pl.rec{display:grid;grid-template-columns:44px auto;grid-template-rows:auto auto;column-gap:12px;row-gap:3px;justify-content:start;align-content:center}
+ .pl.rec .pi{grid-row:1 / span 2}
+ .pl.rec b{align-self:end}
+ .pl.rec .pr{align-self:start;justify-self:start;margin:0}
+}
+@media(min-width:881px) and (max-width:1023px){
+ .pl{min-height:72px}.pl .pi{width:54px;height:54px}.pl b{font-size:22px}
+ .players li:has(.chr.has) .pl{padding-right:112px}
+ .players li:has(.chr.has) + li:has(.chr.has){margin-top:34px}
+}
