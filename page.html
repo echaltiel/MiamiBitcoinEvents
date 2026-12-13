@@ -224,8 +224,12 @@
  const fmt=st=>{const[y,m,d]=st.slice(0,10).split('-').map(Number),[h,mi]=st.slice(11,16).split(':').map(Number);
   const wd=DAY[new Date(Date.UTC(y,m-1,d)).getUTCDay()],hh=h%12||12;
   return{m:MON[m-1],d,wd,t:`${hh}${mi?':'+String(mi).padStart(2,'0'):''} ${h<12?'AM':'PM'}`}};
- const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
- const today=ymd(d0),tmr=ymd(new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()+1)),wk=ymd(new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()+6));
+ // Dates are judged in Miami time, whatever the visitor's own time zone.
+ const nyParts=d=>Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d).map(x=>[x.type,x.value]));
+ const nowNY=()=>{const p=nyParts(new Date());return`${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`};
+ const ymd=d=>{const p=nyParts(d);return`${p.year}-${p.month}-${p.day}`};
+ const DAYMS=864e5,today=ymd(d0),tmr=ymd(new Date(+d0+DAYMS)),wk=ymd(new Date(+d0+6*DAYMS));
+ const notOver=e=>(e.end||e.start)>=nowNY();
  const label=st=>{const d=st.slice(0,10);return d===today?'Today':d===tmr?'Tomorrow':d<=wk?'This week':''};
  const rsvp=e=>'RSVP on '+(e.source==='meetup'?'Meetup':'Luma');
  const clean=t=>t.replace(/\s+-\s+/,': ');
@@ -239,6 +243,7 @@
   const r=document.getElementById('nr');r.href=tag(e.url||LUMA,'next');r.textContent=rsvp(e);
  };
  const render=(list,mo)=>{
+  list=(list||[]).filter(notOver);
   nextUp(list[0]);
   if(!list.length){tix.innerHTML=`<p class="empty">New dates are on the way. <a href="${LUMA}">Follow us on Luma</a> to hear first.</p>`;return}
   const WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];

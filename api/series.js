@@ -107,6 +107,8 @@ function page(s, dates, ok) {
  </div>
 </footer>
 <script>
+{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value])),now=p.year+'-'+p.month+'-'+p.day+'T'+p.hour+':'+p.minute;
+document.querySelectorAll('[data-end]').forEach(a=>{if(a.dataset.end<now)a.remove()})}
 {const d=new Date(),m=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
 document.querySelectorAll('.slot[data-art]').forEach(s=>{const n=s.dataset.art.replace('{month}',m).split('|');const i=new Image();i.alt='';
 i.onload=()=>{s.classList.add('has');s.prepend(i)};i.onerror=()=>{n.shift();if(n.length)i.src='/art/'+n[0]};i.src='/art/'+n[0]})}
@@ -122,7 +124,7 @@ module.exports = async (req, res) => {
   const data = await getEvents().catch(() => null);
   const dates = data ? data.upcoming.filter(e => s.match.test(e.title)).slice(0, 8) : [];
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
-  res.setHeader('Cache-Control', 's-maxage=1800, stale-while-revalidate=86400');
+  res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=600');
   res.status(200).send(page(s, dates, !!data));
 };
 module.exports.page = page;

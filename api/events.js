@@ -7,6 +7,6 @@ module.exports = async (req, res) => {
     res.setHeader('Cache-Control', 's-maxage=60');
     return res.status(502).json({ error: 'Could not load events' });
   }
-  res.setHeader('Cache-Control', 's-maxage=1800, stale-while-revalidate=86400');
+  res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=600');
   res.status(200).json({ month: data.month, updated: data.updated, sources: data.sources, events: data.events });
 };
