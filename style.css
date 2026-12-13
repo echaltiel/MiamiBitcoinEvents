@@ -513,3 +513,7 @@ h2.dsp{font-size:clamp(36px,5.2vw,68px)}
 .ss-side .acts{margin-top:22px}
 .ss-pillars{margin-bottom:0}.ss-grid{row-gap:24px}
 .ss-media{aspect-ratio:1672/941}
+.ss p.ss-own{font-size:clamp(34px,5.2vw,58px);color:#fff;margin:6px 0 8px;line-height:1.05}
+.ss p.ss-sub{font-size:clamp(16px,4.6vw,21px)}
+.ss-sub span{display:block;white-space:nowrap}
+.ss p.ss-own{font-size:clamp(26px,8.6vw,58px);white-space:nowrap}
