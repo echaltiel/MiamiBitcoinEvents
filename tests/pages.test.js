@@ -5,7 +5,7 @@ const {SERIES}=require('../lib/series');
 const e={title:'₿uilder Miami',start:'2026-12-16T18:30',url:'https://luma.com/example',location:'Miami'};
 test('homepage server-renders discoverable events and safe JSON without requiring JS',()=>{
  const html=renderPage({month:'2026-12',updated:'2026-12-13T06:00',upcoming:[e]});
- assert.ok(html.includes('href="/builder-miami"'));assert.ok(html.includes('RSVP on Luma'));
+ assert.ok(html.includes('href="/builder-miami"'));assert.ok(html.includes('href="https://luma.com/example" aria-label="RSVP for ₿uilder Miami on Luma"'));
  const scripts=[...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
  assert.equal(scripts[1]['@graph'][0].organizer.name,'Bitcoin Grove');assert.ok(!html.includes('noindex'));
 });

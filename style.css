@@ -162,3 +162,19 @@ header.top{border-bottom:4px solid var(--hot);box-shadow:0 4px 0 var(--sun)}
 
 /* Landscape Grove artwork fits entirely within each event panel. */
 .ev.org-grove .eb:before{background-image:url('/art/grove-calendar-wide.webp');background-size:contain;background-position:center;mix-blend-mode:multiply;opacity:.065}
+
+/* Scan-friendly tickets: event, map location, then host and RSVP. */
+.ev .eb{padding:22px 20px 18px;display:flex;flex-direction:column;gap:16px}
+.ev .eb h3{margin:0;font-size:clamp(21px,6cqi,28px);line-height:1.2}
+.ev .el{margin:0;font-size:15px;line-height:1.35}
+.event-place{display:flex;align-items:center;gap:8px;text-decoration:none;width:fit-content;min-height:44px}
+.event-place svg{flex:none}.event-place small{display:block;font-size:12px;margin-top:3px}
+.event-place:hover span:first-of-type{text-decoration:underline}
+.ev .card-links{margin:0;padding-top:15px;border-top:1px solid #211a4320;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.event-host{font-size:11px;font-weight:600;line-height:1.4;max-width:55%;color:#655e78}
+.event-host small{display:block;font-size:10px;font-weight:400;margin-bottom:2px}
+.ev .card-links .btn{font-size:16px;padding:10px 15px;white-space:nowrap;margin:0 6px;min-height:44px}
+.event-place:focus-visible{outline:3px solid #d90b73;outline-offset:4px}
+@container(max-width:280px){.ev .eb{padding:18px 14px;gap:12px}.ev .card-links{gap:10px}.event-host{font-size:10px}.ev .card-links .btn{padding:9px 10px}}
+
+.event-arrow{display:inline-block;vertical-align:middle;flex:none}.ev .card-links .btn{display:inline-flex;align-items:center;gap:8px}
