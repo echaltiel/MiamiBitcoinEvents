@@ -137,3 +137,9 @@ header.top{border-bottom:4px solid var(--hot);box-shadow:0 4px 0 var(--sun)}
 .crew-card:hover{transform:none;box-shadow:5px 5px 0 var(--crew-accent)}
 @media(max-width:600px){.crew-platforms{padding:12px 9px 15px;gap:10px}.crew-recommended{font-size:9px;padding:4px 5px}.crew-luma,.crew-meetup{font-size:14px;gap:6px;padding:10px 9px;min-height:48px}.crew-luma img{width:18px;height:18px}.crew-arrow{width:10px}}
 @media(prefers-reduced-motion:reduce){.crew-luma,.crew-meetup{transition:none}.crew-luma:active,.crew-meetup:active{transform:none}}
+
+/* Event identity: small pixel sprites and quiet organizer watermarks. */
+.ev{container-type:inline-size}.ev .eh{display:grid;grid-template-columns:auto minmax(32px,1fr) auto;gap:10px}.event-date{display:flex;align-items:center;gap:12px}.ev .er{margin:0}.event-sprite{width:48px;height:48px;justify-self:center;image-rendering:pixelated;filter:drop-shadow(2px 3px 0 #211a4320)}
+.ev .eb{position:relative;isolation:isolate}.ev .eb:before{content:'';position:absolute;right:12px;bottom:60px;width:132px;height:140px;background-repeat:no-repeat;background-position:center;background-size:contain;opacity:.055;z-index:-1;pointer-events:none}.ev.org-miami .eb:before{background-image:url('/art/main.png')}.ev.org-grove .eb:before{background-image:url('/art/bitcoin-grove-logo.png')}
+@container (max-width:330px){.ev .eh{padding:18px 16px;gap:8px}.event-date{gap:8px}.ev .dn{font-size:50px}.ev .dm{font-size:13px}.ev .dm b{font-size:17px}.ev .er{font-size:20px}.event-sprite{width:40px;height:40px}}
+@container (max-width:280px){.ev .eh{padding-inline:12px;gap:6px}.ev .dn{font-size:44px}.ev .dm b{font-size:15px}.ev .er{font-size:18px}.event-sprite{width:32px;height:32px}}
