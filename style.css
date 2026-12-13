@@ -30,3 +30,21 @@
 @media(max-width:600px){.hero-simple{grid-template-columns:1fr;grid-template-areas:"title" "caption" "art" "actions";padding-block:28px 30px;gap:0;text-align:center}.hero-simple h1{font-size:clamp(42px,12vw,62px);line-height:1.04;margin:0}.hero-simple .hero-caption{font-size:15px;margin:14px 0 22px}.hero-art{width:min(76%,300px);justify-self:center;padding-top:26px;margin-bottom:34px;border-bottom-width:3px}.hero-art:after{height:3px;bottom:-9px;box-shadow:0 6px 0 var(--sun)}.hero-actions{align-items:center}.hero-actions .btn{min-height:52px;min-width:240px;font-size:16px}.hero-actions p{margin:10px 0 15px;font-size:12px}.hero-actions>.text-link{font-size:13px}.next-inner{padding-block:14px}.next-inner>.eyebrow{font-size:10px}}
 @media(max-width:600px) and (max-height:720px){.hero-simple{padding-block:20px 23px}.hero-simple h1{font-size:42px}.hero-simple .hero-caption{margin:10px 0 14px;font-size:14px}.hero-art{width:210px;padding-top:20px;margin-bottom:27px}.hero-actions p{margin:8px 0 12px}.hero-actions .btn{min-height:48px}}
 @media(min-width:601px) and (max-height:600px){.hero-simple{padding-block:24px;column-gap:30px;grid-template-columns:1.1fr 1fr}.hero-simple h1{font-size:clamp(36px,5.7vw,60px)}.hero-simple .hero-caption{font-size:15px;margin:12px 0 16px}.hero-art{max-width:300px;justify-self:center;padding-top:25px}.hero-actions .btn{min-height:46px;font-size:15px}.hero-actions p{margin:8px 0 12px}}
+
+/* Original navigation and main logo, within the simplified responsive hero. */
+header.top{border-bottom:4px solid var(--hot);box-shadow:0 4px 0 var(--sun)}
+.top nav{min-height:56px;justify-content:center;gap:32px}
+.top .links{display:flex;gap:28px}
+.top .links a{font-size:16px;font-weight:700}
+.top .nav-cta{min-height:42px;padding:10px 18px;font-size:16px}
+.top .burger{display:none}
+.hero-simple{grid-template-columns:1fr 1fr;padding-block:42px 48px;column-gap:70px}
+.hero-simple .hero-logo{justify-self:center;align-self:center;width:min(100%,310px);line-height:0;margin:0}
+.hero-logo img{width:100%;height:auto}
+.hero-simple .hero-caption{text-align:center;margin:20px 0 22px;font-size:17px}
+.hero-simple .hero-actions{align-items:center}
+@media(max-width:800px){.top nav{min-height:56px;gap:24px}.hero-simple{padding-block:35px;column-gap:35px}.hero-simple .hero-logo{width:260px}.hero-simple .hero-caption{font-size:15px}.top .links.open{position:static;padding:0;border:0}}
+@media(max-width:700px){.top nav{justify-content:space-between;gap:14px}.top .burger{display:flex;width:44px;height:44px;justify-content:center;align-items:center;padding:10px;border:2px solid var(--ink)}.top .links{display:none}.top .links.open{display:flex;position:absolute;top:100%;left:0;right:0;padding:0;background:var(--cream);border-bottom:3px solid var(--ink);flex-direction:column;gap:0}.top .links.open a{padding:15px 20px;border-top:1px solid var(--line)}.top .nav-cta{font-size:15px;min-height:44px}}
+@media(max-width:600px){.hero-simple{grid-template-columns:1fr;padding-block:23px 26px;column-gap:0}.hero-simple .hero-logo{width:190px}.hero-simple .hero-caption{font-size:14px;margin:16px 0 18px}.hero-simple .hero-art{width:220px;padding-top:20px;margin-bottom:28px}.hero-simple .hero-actions p{margin:9px 0 13px}}
+@media(max-width:600px) and (max-height:720px){.hero-simple{padding-block:17px 20px}.hero-simple .hero-logo{width:145px}.hero-simple .hero-caption{margin:12px 0;font-size:13px}.hero-simple .hero-art{width:175px;padding-top:16px;margin-bottom:22px}.hero-simple .hero-actions .btn{min-height:46px}.hero-simple .hero-actions p{margin:7px 0 9px}}
+@media(min-width:601px) and (max-height:600px){.hero-simple{padding-block:18px;column-gap:35px}.hero-simple .hero-logo{width:155px}.hero-simple .hero-caption{font-size:14px;margin:10px 0 12px}.hero-simple .hero-actions .btn{min-height:44px}.hero-simple .hero-actions p{margin:7px 0 9px}.hero-simple .hero-art{max-width:290px}}
