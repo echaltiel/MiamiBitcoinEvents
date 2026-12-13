@@ -150,3 +150,7 @@ header.top{border-bottom:4px solid var(--hot);box-shadow:0 4px 0 var(--sun)}
 .crew-lineup{align-items:stretch}.crew-plus{align-self:center}
 .crew-card{display:flex;flex-direction:column}.crew-logo{flex:1;min-height:166px}.crew-name{flex:none}.crew-platforms{flex:none}
 @media(max-width:600px){.crew-logo{min-height:130px}.miami-crew .crew-logo{padding:3px}}
+
+/* Organizer watermark spans the full event description panel. */
+.ev .eb:before{inset:0;width:100%;height:100%;background-position:center;background-size:cover;opacity:.045}
+.ev.org-miami .eb:before{background-image:url('/art/miami-group-logo.png')}
