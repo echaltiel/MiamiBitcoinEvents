@@ -178,3 +178,8 @@ header.top{border-bottom:4px solid var(--hot);box-shadow:0 4px 0 var(--sun)}
 @container(max-width:280px){.ev .eb{padding:18px 14px;gap:12px}.ev .card-links{gap:10px}.event-host{font-size:10px}.ev .card-links .btn{padding:9px 10px}}
 
 .event-arrow{display:inline-block;vertical-align:middle;flex:none}.ev .card-links .btn{display:inline-flex;align-items:center;gap:8px}
+
+/* Official Meetup covers, kept intact at their native 16:9 ratio. */
+.meetup-cover{display:block;width:100%;aspect-ratio:16/9;overflow:hidden;border-bottom:3px solid var(--ink);margin-bottom:8px;background:var(--ink)}
+.meetup-cover img{display:block;width:100%;height:100%;object-fit:contain}
+.game-grid .series-card:hover .meetup-cover img{transform:none}

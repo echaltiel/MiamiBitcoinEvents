@@ -1,0 +1,42 @@
+[
+  {
+    "name": "coffee",
+    "page": "https://www.meetup.com/miamibitcoinevents/events/317579310/",
+    "image": "https://secure.meetupstatic.com/photos/event/2/2/d/7/highres_536648919.jpeg",
+    "size": [
+      960,
+      540
+    ],
+    "file": "art/meetup-coffee.webp"
+  },
+  {
+    "name": "happy-hour",
+    "page": "https://www.meetup.com/miamibitcoinevents/events/316651331/",
+    "image": "https://secure.meetupstatic.com/photos/event/9/a/4/0/highres_536439488.jpeg",
+    "size": [
+      960,
+      540
+    ],
+    "file": "art/meetup-happy-hour.webp"
+  },
+  {
+    "name": "builders",
+    "page": "https://www.meetup.com/miamibitcoinevents/events/317748657/",
+    "image": "https://secure.meetupstatic.com/photos/event/1/3/d/f/highres_537485087.jpeg",
+    "size": [
+      800,
+      450
+    ],
+    "file": "art/meetup-builders.webp"
+  },
+  {
+    "name": "bitdevs",
+    "page": "https://www.meetup.com/miamibitcoinevents/events/317751054/",
+    "image": "https://secure.meetupstatic.com/photos/event/1/9/c/6/highres_537006598.jpeg",
+    "size": [
+      400,
+      225
+    ],
+    "file": "art/meetup-bitdevs.webp"
+  }
+]
