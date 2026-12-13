@@ -250,3 +250,19 @@ nav .links a:hover{color:var(--pink)}
 @media(max-width:520px){.brand .hlogo{height:22px}nav{gap:10px;padding-inline:12px}nav .btn{padding:0 12px;font-size:14.5px;min-height:40px}}
 nav .btn{white-space:nowrap}
 @media(max-width:400px){.brand .hlogo{height:19px}nav .btn{padding:0 10px;font-size:14px}}
+
+/* nav v3: no logo; links left, Follow right */
+nav{min-height:64px}
+nav .links{margin-right:auto;gap:28px}
+nav .links .sm{display:none}
+nav .home{margin-right:auto;font-weight:800;text-decoration:none;font-size:16px}
+nav .home:hover{color:var(--pink)}
+@media(max-width:900px){nav .links{display:flex;gap:18px}nav .links .lg{display:none}nav .links .sm{display:inline}}
+@media(max-width:600px){nav .links .ft-l{display:none}nav .links a{font-size:15px}}
+/* hero v3: logo is the h1 */
+.hero h1.logo{width:min(80vw,460px);max-width:none;margin:0 auto}
+.cyp-s{margin-bottom:22px}
+.pl{min-height:76px;grid-template-columns:52px minmax(0,1fr) auto}
+.pl .pn b{font-size:21px}
+.pl.rec{padding-top:26px}
+@media(max-width:880px){.hero h1.logo{width:min(60vw,240px)}}

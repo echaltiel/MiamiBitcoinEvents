@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=93b87895">
+<link rel="stylesheet" href="/style.css?v=161cbe84">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Miami Bitcoin Events","url":"https://miamibitcoinevents.com/","logo":"https://miamibitcoinevents.com/art/main.png","description":"Free, in-person Bitcoin meetups and events in Miami, Florida.","areaServed":{"@type":"City","name":"Miami"},"sameAs":["https://luma.com/miamibitcoinevents","https://www.meetup.com/miamibitcoinevents/"]}</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -27,8 +27,7 @@
 
 <header class="top">
  <nav>
-  <a class="brand" href="#top" aria-label="Miami Bitcoin Events home"><img class="hlogo" src="/art/logo-h.png" alt="Miami Bitcoin Events" width="983" height="104"></a>
-  <div class="links"><a href="#events">Upcoming events</a><a href="#first-time">First time?</a><a href="#summit">Conference</a></div>
+  <div class="links"><a href="#events"><span class="lg">Upcoming events</span><span class="sm">Events</span></a><a class="ft-l" href="#first-time">First time?</a><a href="#summit">Conference</a></div>
   <a class="btn pink px" href="https://luma.com/miamibitcoinevents?utm_source=miamibitcoinevents.com&amp;utm_content=nav">Follow on Luma</a>
  </nav>
 </header>
@@ -37,8 +36,7 @@
 <section class="hero" id="top">
  <div class="hgrid">
   <div class="hl">
-   <div class="slot logo" data-art="main.png"><img src="/art/main.png" alt="Miami Bitcoin Events logo" width="550" height="468"></div>
-   <h1>Bitcoin events in Miami, <em>every week</em></h1>
+   <h1 class="slot logo" data-art="main.png"><img src="/art/main.png" alt="Miami Bitcoin Events: Bitcoin meetups and events in Miami" width="550" height="468"></h1>
    <div class="nx px" id="next" aria-live="polite">
     <p class="kick">Next up</p>
     <p class="nt" id="nt">See what's on this week</p>
@@ -48,12 +46,11 @@
   </div>
   <div class="cyp px" id="follow">
    <p class="dsp cyp-h">Choose your player</p>
-   <p class="cyp-s">Pick where you want to follow our events. You'll hear about every meetup.</p>
+   <p class="cyp-s">Pick where you want to follow our events.</p>
    <ul class="players">
-    <li><a class="pl rec px" href="https://luma.com/miamibitcoinevents?utm_source=miamibitcoinevents.com&amp;utm_content=player"><span class="pi">L</span><span class="pn"><b>Luma</b><span>Every event on one calendar. RSVP in one tap, reminders included.</span></span><span class="pr">Recommended</span><span class="go" aria-hidden="true">&#9654;</span></a></li>
-    <li><a class="pl px" href="https://www.meetup.com/miamibitcoinevents/"><span class="pi">M</span><span class="pn"><b>Meetup</b><span>Our original group, plus Bitcoin Grove's BitDevs and &#8383;uilder nights.</span></span><span class="go" aria-hidden="true">&#9654;</span></a></li>
-    <li id="club" hidden><a class="pl px" href="#"><span class="pi">CO</span><span class="pn"><b>Club Orange</b><span>Find us in the Orange Pill App.</span></span><span class="go" aria-hidden="true">&#9654;</span></a></li>
-    <li><a class="pl px" href="webcal://api.lu.ma/ics/get?entity=calendar&amp;id=cal-Twl5Y8bNHWDMVMo"><span class="pi">CAL</span><span class="pn"><b>Your phone's calendar</b><span>Apple, Google or Outlook. Updates by itself.</span></span><span class="go" aria-hidden="true">&#9654;</span></a></li>
+    <li><a class="pl rec px" href="https://luma.com/miamibitcoinevents?utm_source=miamibitcoinevents.com&amp;utm_content=player"><span class="pi">L</span><span class="pn"><b>Luma</b></span><span class="pr">Recommended</span><span class="go" aria-hidden="true">&#9654;</span></a></li>
+    <li><a class="pl px" href="https://www.meetup.com/miamibitcoinevents/"><span class="pi">M</span><span class="pn"><b>Meetup.com</b></span><span class="go" aria-hidden="true">&#9654;</span></a></li>
+    <li><a class="pl px" href="webcal://api.lu.ma/ics/get?entity=calendar&amp;id=cal-Twl5Y8bNHWDMVMo"><span class="pi">CAL</span><span class="pn"><b>Your phone's calendar</b></span><span class="go" aria-hidden="true">&#9654;</span></a></li>
    </ul>
   </div>
  </div>
@@ -234,9 +231,6 @@
  const clean=t=>t.replace(/\s+-\s+/,': ');
  const tix=document.getElementById('tix');
 
- // Club Orange link: set CLUB to show it in the player list
- const CLUB='';
- if(CLUB){const c=document.getElementById('club');c.hidden=false;c.querySelector('a').href=CLUB}
  const nextUp=e=>{
   if(!e)return;
   const f=fmt(e.start),l=label(e.start);
