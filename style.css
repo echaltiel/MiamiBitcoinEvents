@@ -123,3 +123,11 @@ header.top{border-bottom:4px solid var(--hot);box-shadow:0 4px 0 var(--sun)}
 .crew-invite{display:inline-flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;min-height:44px;margin-top:24px;padding:9px 16px;border:2px dashed #bcb2cc;text-decoration:none;font-size:14px}.crew-invite>span{font:24px/1 Righteous,sans-serif;color:var(--pink)}.crew-invite strong{text-decoration:underline;text-underline-offset:4px}.crew-invite:hover{border-color:var(--pink)}
 @media(max-width:600px){.crew-select{padding:30px 0}.crew-caption{font-size:13px;margin-bottom:20px}.crew-lineup{grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr);gap:8px}.crew-plus{font-size:28px}.crew-logo{height:130px;padding:12px}.crew-logo img{width:100%;height:106px}.grove-crew .crew-logo img{height:100px;width:90px}.crew-name{font-size:12px;min-height:54px;gap:4px;padding:8px 6px}.crew-name>span{display:none}.crew-invite{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.crew-card{transition:none}.crew-card:hover,.crew-card:focus-visible{transform:none}}
+
+/* Platform choices stay with their organizer; Luma is the primary route. */
+.crew-platforms{padding:14px 14px 6px;display:flex;flex-direction:column;align-items:stretch;gap:6px}
+.crew-recommended{font-size:11px;font-weight:600;color:#a70f56;line-height:1.4}
+.crew-luma{display:flex;justify-content:center;align-items:center;gap:8px;min-height:44px;background:var(--pink);color:white;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 3px 0 #95124e}
+.crew-luma:hover{background:#b70f58}.crew-meetup{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;font-size:13px;color:var(--soft)}
+.crew-card:hover{transform:none;box-shadow:5px 5px 0 var(--crew-accent)}
+@media(max-width:600px){.crew-platforms{padding:12px 8px 4px;gap:5px}.crew-recommended{font-size:10px}.crew-luma{font-size:14px}.crew-meetup{font-size:12px}}
