@@ -512,3 +512,4 @@ h2.dsp{font-size:clamp(36px,5.2vw,68px)}
 @media(max-width:420px){.ss .kick{font-size:11px;letter-spacing:.04em}}
 .ss-side .acts{margin-top:22px}
 .ss-pillars{margin-bottom:0}.ss-grid{row-gap:24px}
+.ss-media{aspect-ratio:1672/941}
