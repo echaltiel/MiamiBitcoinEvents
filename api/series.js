@@ -93,7 +93,6 @@ function page(s, dates, ok) {
   <h2 class="dsp" style="color:var(--pink)">What to expect</h2>
   ${s.about.map(p => `<p>${esc(p)}</p>`).join('')}
   <p>First time? You don't need to know anyone. Come once and you can join our private Telegram, where the regulars plan the next meetup.</p>
-  <p><a class="tl" href="/#first-time">New here? Start with our first-timer tips</a></p>
  </div>
 </section>
 </main>
