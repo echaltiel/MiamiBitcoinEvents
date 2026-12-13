@@ -28,3 +28,15 @@ test('Grove metadata uses Grove as organizer and does not invent offers',()=>{
  const data=ld({title:'₿uilder Miami',start:'2026-12-16T18:30',url:'https://luma.com/example',location:'400 NW 26th St, Miami'});
  assert.equal(data.organizer.name,'Bitcoin Grove');assert.equal(data.offers,undefined);
 });
+test('cross-listed Timechain events retain Grove host in feed, card and structured data',async()=>{
+ const old=global.fetch;global.fetch=async u=>({ok:true,text:async()=>u.includes('meetup')?feed('Timechain Tuesdays - Coffee & Bitcoin','20991215T130000Z','https://www.meetup.com/example'):'BEGIN:VCALENDAR\nEND:VCALENDAR'});
+ try{const e=(await getEvents()).events[0];assert.equal(e.organizer,'Bitcoin Grove');assert.match(ticket(e),/org-grove/);assert.match(ticket(e),/Hosted by<\/small>Bitcoin Grove/);assert.equal(ld(e).organizer.name,'Bitcoin Grove');}finally{global.fetch=old;}
+});
+test('unrelated simultaneous events cannot replace the RSVP link',async()=>{
+ const old=global.fetch;global.fetch=async u=>({ok:true,text:async()=>u.includes('meetup')?feed('Community gathering','20991215T130000Z','https://www.meetup.com/original'):u.includes('2DvN')?feed('Different gathering'):'BEGIN:VCALENDAR\nEND:VCALENDAR'});
+ try{const e=(await getEvents()).events[0];assert.equal(e.url,'https://www.meetup.com/original');assert.equal(e.organizer,null);assert.equal(ld(e).organizer,undefined);assert.ok(!ticket(e).includes('Hosted by'));}finally{global.fetch=old;}
+});
+test('generic coffee and happy-hour events are not assigned to known series',()=>{
+ const {seriesOf}=require('../lib/series');assert.equal(seriesOf('Coffee with a new group'),undefined);assert.equal(seriesOf('Unrelated happy hour'),undefined);
+ assert.equal(seriesOf('South Beach Miami Bitcoin Happy Hour').organizer,'Miami Bitcoin Events');
+});
