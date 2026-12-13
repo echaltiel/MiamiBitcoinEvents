@@ -7,7 +7,7 @@ function page(s,dates,ok){
  const template=fs.readFileSync(path.join(__dirname,'../page.html'),'utf8');
  const header=template.match(/<header class="top">[\s\S]*?<\/header>/)[0].replace(/href="#/g,'href="/#');
  const footer=template.match(/<footer class="footer">[\s\S]*?<\/footer>/)[0];
- const next=dates[0],url=SITE+s.slug,title=`${s.name} | ${s.seo}`,description=`${s.blurb} ${s.when} at ${s.where}. See upcoming dates and RSVP.`;
+ const next=dates[0],url=SITE+s.slug,title=s.seo,description=s.description;
  const calendar=s.organizer==='Bitcoin Grove'?'https://luma.com/bitcoingrove':LUMA;
  const map=s.mapUrl || ('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.where));
  const image=SITE+'art/'+s.cover;
