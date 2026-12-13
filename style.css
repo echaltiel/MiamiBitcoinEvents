@@ -266,3 +266,42 @@ nav .home:hover{color:var(--pink)}
 .pl .pn b{font-size:21px}
 .pl.rec{padding-top:26px}
 @media(max-width:880px){.hero h1.logo{width:min(60vw,240px)}}
+
+/* v4: compact nav, hero fits above the fold, compact player tiles */
+nav{min-height:56px;padding-block:6px;justify-content:center;gap:32px}
+nav .links{margin-right:0;gap:28px}
+.hero{padding:clamp(14px,3.2vh,40px) max(4vw,16px);min-height:calc(100svh - 60px - 40px);display:grid;align-items:center}
+.hgrid{gap:clamp(20px,4vw,56px);width:100%}
+.hero h1.logo{width:min(80vw,calc(min(46vh,420px) * 550 / 468))}
+.nx{margin-top:clamp(10px,2.2vh,22px);padding:14px 18px 12px}
+.nx .kick{margin-bottom:8px}
+.nx .nt{font-size:clamp(18px,1.5vw,20px)}
+.nx .nw{margin-bottom:4px;font-size:15.5px}
+.cyp{padding:clamp(20px,3.4vh,34px) clamp(20px,2.6vw,34px)}
+.cyp-h{font-size:clamp(24px,2.6vw,34px);margin-bottom:6px}
+.cyp-s{margin-bottom:clamp(12px,2.2vh,20px);font-size:16px}
+.players{gap:10px}
+.pl{min-height:60px;padding:8px 14px 8px 10px;grid-template-columns:44px minmax(0,1fr) auto auto;column-gap:14px}
+.pl.rec{padding-top:8px}
+.pl b{font:800 19px/1.2 Rubik,sans-serif}
+.pl .pi{width:44px;height:44px;position:relative;background:#fff;overflow:hidden}
+.pl .pi svg{width:28px;height:28px}
+.pl .pi .lu{font:700 22px Silkscreen,sans-serif;color:var(--pink)}
+.pl .pi .slot{position:absolute;inset:0}
+.pl .pi .slot img{image-rendering:pixelated;object-fit:contain}
+.pl .pr{position:static;font-size:11px;padding:5px 7px}
+@media(max-width:880px){
+ .hero{min-height:0;padding-block:18px 28px}
+ .hgrid{gap:18px}
+ .hero h1.logo{width:min(46vw,190px)}
+ .nx{max-width:none}
+}
+@media(max-width:600px){nav{gap:14px;justify-content:space-between;padding-inline:14px}}
+@media(max-width:380px){.pl b{font-size:17px}.pl .pr{display:none}}
+.hero{min-height:min(calc(100svh - 100px),860px)}
+.hero h1.logo{width:min(80vw,calc(min(46vh,480px) * 550 / 468))}
+.pl{min-height:clamp(56px,6.6vh,72px)}
+@media(min-width:1600px) and (min-height:900px){.cyp-h{font-size:40px}.pl b{font-size:22px}.cyp-s{font-size:18px}.nx .nt{font-size:22px}}
+@media(min-width:600px) and (max-width:880px){.hero h1.logo{width:250px}}
+@media(max-width:880px){.hero{min-height:0}}
+@media(max-width:599px){.hero h1.logo{width:min(46vw,190px)}}
