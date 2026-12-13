@@ -44,14 +44,14 @@ function page(s, dates, ok) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=e45b3419">
+<link rel="stylesheet" href="/style.css?v=0f471167">
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <header class="top">
  <nav>
-  <div class="links"><a href="/#events"><span class="lg">Upcoming events</span><span class="sm">Events</span></a><a class="ft-l" href="/#first-time">First time?</a><a href="/#summit">Conference</a></div>
+  <div class="links"><a href="/#events"><span class="lg">Upcoming events</span><span class="sm">Events</span></a><a href="/#summit">Conference</a></div>
   <a class="btn pink px" href="${utm('nav')}">Follow on Luma</a>
  </nav>
 </header>
