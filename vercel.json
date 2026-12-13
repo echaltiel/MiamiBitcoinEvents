@@ -1,5 +1,7 @@
 {
   "cleanUrls": true,
+  "rewrites": [{ "source": "/", "destination": "/api/page" }],
+  "functions": { "api/page.js": { "includeFiles": "page.html" } },
   "headers": [
     { "source": "/art/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }
   ]
