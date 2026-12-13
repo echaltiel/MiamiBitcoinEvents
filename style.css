@@ -230,3 +230,6 @@ header.top{border-bottom:4px solid var(--hot);box-shadow:0 4px 0 var(--sun)}
 /* Luma is the clear recommended player. */
 .luma-player .player-badge{position:absolute;top:-17px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:7px;white-space:nowrap;background:var(--sun);color:var(--ink);border:2px solid var(--ink);padding:7px 13px;font:800 12px/1.2 Rubik,sans-serif;letter-spacing:.06em;box-shadow:3px 3px 0 var(--hot);z-index:1}
 .luma-player .player-badge span{font-size:16px}
+
+/* Whole event cards open details; map and RSVP remain independent links. */
+.ev{position:relative}.ev:has(.event-detail-link){cursor:pointer}.event-place,.card-links a{position:relative;z-index:2}.ev:has(.event-detail-link:focus-visible){outline:3px solid var(--hot);outline-offset:4px}.archive-list{list-style:none;padding:0;margin:30px 0}.archive-list li{border-bottom:1px solid var(--line)}.archive-list a{display:grid;gap:6px;padding:20px 0;text-decoration:none}.archive-list time,.archive-list span{font-size:14px;color:var(--muted)}

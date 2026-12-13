@@ -2,6 +2,18 @@
   "cleanUrls": true,
   "rewrites": [
     {
+      "source": "/events/:slug",
+      "destination": "/api/event?slug=:slug"
+    },
+    {
+      "source": "/past-events",
+      "destination": "/api/archive"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
       "source": "/",
       "destination": "/api/page"
     },
@@ -27,6 +39,12 @@
       "includeFiles": "page.html"
     },
     "api/series.js": {
+      "includeFiles": "page.html"
+    },
+    "api/event.js": {
+      "includeFiles": "page.html"
+    },
+    "api/archive.js": {
       "includeFiles": "page.html"
     }
   },

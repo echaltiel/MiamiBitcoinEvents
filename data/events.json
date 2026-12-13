@@ -1,0 +1,185 @@
+[
+  {
+    "uid": "event_317579310@meetup.com",
+    "start": "2026-12-15T08:00",
+    "end": "2026-12-15T10:00",
+    "title": "Timechain Tuesdays - Coffee & Bitcoin",
+    "url": "https://www.meetup.com/miamibitcoinevents/events/317579310/",
+    "status": "CONFIRMED",
+    "location": "Raposa Coffee Wynwood, 400 NW 26th St, Miami",
+    "source": "meetup",
+    "identities": [
+      "https://www.meetup.com/miamibitcoinevents/events/ical/#event_317579310@meetup.com"
+    ],
+    "organizer": "Bitcoin Grove",
+    "mapUrl": "https://maps.app.goo.gl/AvzxZa7RnayVnaFX8?g_st=ic",
+    "slug": "timechain-tuesdays-coffee-bitcoin-2026-12-15-0e78931731",
+    "firstSeen": "2026-12-13T10:20",
+    "lastSeen": "2026-12-13T10:20"
+  },
+  {
+    "uid": "event_316651331@meetup.com",
+    "start": "2026-12-15T17:00",
+    "end": "2026-12-15T20:00",
+    "title": "South Beach Miami Bitcoin Happy Hour",
+    "url": "https://luma.com/wauv1943",
+    "status": "CONFIRMED",
+    "location": "Monty's Sunset - South Beach, 300 Alton Rd, Miami Beach",
+    "source": "luma",
+    "identities": [
+      "https://www.meetup.com/miamibitcoinevents/events/ical/#event_316651331@meetup.com",
+      "https://api.lu.ma/ics/get?entity=calendar&id=cal-Twl5Y8bNHWDMVMo#evt-Yb4F1Nl4DJrQJlC@events.lu.ma"
+    ],
+    "organizer": "Miami Bitcoin Events",
+    "mapUrl": null,
+    "slug": "south-beach-miami-bitcoin-happy-hour-2026-12-15-ffcc482042",
+    "firstSeen": "2026-12-13T10:20",
+    "lastSeen": "2026-12-13T10:20"
+  },
+  {
+    "uid": "event_317748657@meetup.com",
+    "start": "2026-12-16T18:30",
+    "end": "2026-12-16T20:30",
+    "title": "₿uilder Miami",
+    "url": "https://luma.com/u6lmr03g",
+    "status": "CONFIRMED",
+    "location": "400 NW 26th St, Miami",
+    "source": "luma",
+    "identities": [
+      "https://www.meetup.com/miamibitcoinevents/events/ical/#event_317748657@meetup.com",
+      "https://api.lu.ma/ics/get?entity=calendar&id=cal-2DvN6gxqfwipSVc#evt-d3C9RbVO3ZzCngn@events.lu.ma"
+    ],
+    "organizer": "Bitcoin Grove",
+    "mapUrl": null,
+    "slug": "uilder-miami-2026-12-16-8736d2a7a6",
+    "firstSeen": "2026-12-13T10:20",
+    "lastSeen": "2026-12-13T10:20"
+  },
+  {
+    "uid": "event_317671754@meetup.com",
+    "start": "2026-12-22T08:00",
+    "end": "2026-12-22T10:00",
+    "title": "Timechain Tuesdays - Coffee & Bitcoin",
+    "url": "https://www.meetup.com/miamibitcoinevents/events/317671754/",
+    "status": "CONFIRMED",
+    "location": "Raposa Coffee Wynwood, 400 NW 26th St, Miami",
+    "source": "meetup",
+    "identities": [
+      "https://www.meetup.com/miamibitcoinevents/events/ical/#event_317671754@meetup.com"
+    ],
+    "organizer": "Bitcoin Grove",
+    "mapUrl": "https://maps.app.goo.gl/AvzxZa7RnayVnaFX8?g_st=ic",
+    "slug": "timechain-tuesdays-coffee-bitcoin-2026-12-22-53dc587561",
+    "firstSeen": "2026-12-13T10:20",
+    "lastSeen": "2026-12-13T10:20"
+  },
+  {
+    "uid": "event_317761457@meetup.com",
+    "start": "2026-12-29T08:00",
+    "end": "2026-12-29T10:00",
+    "title": "Timechain Tuesdays - Coffee & Bitcoin",
+    "url": "https://www.meetup.com/miamibitcoinevents/events/317761457/",
+    "status": "CONFIRMED",
+    "location": "Raposa Coffee Wynwood, 400 NW 26th St, Miami",
+    "source": "meetup",
+    "identities": [
+      "https://www.meetup.com/miamibitcoinevents/events/ical/#event_317761457@meetup.com"
+    ],
+    "organizer": "Bitcoin Grove",
+    "mapUrl": "https://maps.app.goo.gl/AvzxZa7RnayVnaFX8?g_st=ic",
+    "slug": "timechain-tuesdays-coffee-bitcoin-2026-12-29-41a0bae10a",
+    "firstSeen": "2026-12-13T10:20",
+    "lastSeen": "2026-12-13T10:20"
+  },
+  {
+    "uid": "event_rcktbvykccbhb@meetup.com",
+    "start": "2027-01-05T08:00",
+    "end": "2027-01-05T10:00",
+    "title": "Timechain Tuesdays - Coffee & Bitcoin",
+    "url": "https://www.meetup.com/miamibitcoinevents/events/rcktbvykccbhb/",
+    "status": "CONFIRMED",
+    "location": "Raposa Coffee Wynwood, 400 NW 26th St, Miami",
+    "source": "meetup",
+    "identities": [
+      "https://www.meetup.com/miamibitcoinevents/events/ical/#event_rcktbvykccbhb@meetup.com"
+    ],
+    "organizer": "Bitcoin Grove",
+    "mapUrl": "https://maps.app.goo.gl/AvzxZa7RnayVnaFX8?g_st=ic",
+    "slug": "timechain-tuesdays-coffee-bitcoin-2027-01-05-b7b1e23ce4",
+    "firstSeen": "2026-12-13T10:20",
+    "lastSeen": "2026-12-13T10:20"
+  },
+  {
+    "uid": "event_rcktbvykccbqb@meetup.com",
+    "start": "2027-01-12T08:00",
+    "end": "2027-01-12T10:00",
+    "title": "Timechain Tuesdays - Coffee & Bitcoin",
+    "url": "https://www.meetup.com/miamibitcoinevents/events/rcktbvykccbqb/",
+    "status": "CONFIRMED",
+    "location": "Raposa Coffee Wynwood, 400 NW 26th St, Miami",
+    "source": "meetup",
+    "identities": [
+      "https://www.meetup.com/miamibitcoinevents/events/ical/#event_rcktbvykccbqb@meetup.com"
+    ],
+    "organizer": "Bitcoin Grove",
+    "mapUrl": "https://maps.app.goo.gl/AvzxZa7RnayVnaFX8?g_st=ic",
+    "slug": "timechain-tuesdays-coffee-bitcoin-2027-01-12-eeccf96791",
+    "firstSeen": "2026-12-13T10:20",
+    "lastSeen": "2026-12-13T10:20"
+  },
+  {
+    "uid": "event_rcktbvykccbzb@meetup.com",
+    "start": "2027-01-19T08:00",
+    "end": "2027-01-19T10:00",
+    "title": "Timechain Tuesdays - Coffee & Bitcoin",
+    "url": "https://www.meetup.com/miamibitcoinevents/events/rcktbvykccbzb/",
+    "status": "CONFIRMED",
+    "location": "Raposa Coffee Wynwood, 400 NW 26th St, Miami",
+    "source": "meetup",
+    "identities": [
+      "https://www.meetup.com/miamibitcoinevents/events/ical/#event_rcktbvykccbzb@meetup.com"
+    ],
+    "organizer": "Bitcoin Grove",
+    "mapUrl": "https://maps.app.goo.gl/AvzxZa7RnayVnaFX8?g_st=ic",
+    "slug": "timechain-tuesdays-coffee-bitcoin-2027-01-19-508ca79ce8",
+    "firstSeen": "2026-12-13T10:20",
+    "lastSeen": "2026-12-13T10:20"
+  },
+  {
+    "uid": "event_zdtjcvykccbzb@meetup.com",
+    "start": "2027-01-19T17:00",
+    "end": "2027-01-19T20:00",
+    "title": "South Beach Miami Bitcoin Happy Hour",
+    "url": "https://luma.com/09fyzo4e",
+    "status": "CONFIRMED",
+    "location": "Monty's Sunset - South Beach, 300 Alton Rd, Miami Beach",
+    "source": "luma",
+    "identities": [
+      "https://www.meetup.com/miamibitcoinevents/events/ical/#event_zdtjcvykccbzb@meetup.com",
+      "https://api.lu.ma/ics/get?entity=calendar&id=cal-Twl5Y8bNHWDMVMo#evt-xWllWXdHiPTLuBv@events.lu.ma"
+    ],
+    "organizer": "Miami Bitcoin Events",
+    "mapUrl": null,
+    "slug": "south-beach-miami-bitcoin-happy-hour-2027-01-19-25bf6e8e47",
+    "firstSeen": "2026-12-13T10:20",
+    "lastSeen": "2026-12-13T10:20"
+  },
+  {
+    "uid": "event_rcktbvykccbjc@meetup.com",
+    "start": "2027-01-26T08:00",
+    "end": "2027-01-26T10:00",
+    "title": "Timechain Tuesdays - Coffee & Bitcoin",
+    "url": "https://www.meetup.com/miamibitcoinevents/events/rcktbvykccbjc/",
+    "status": "CONFIRMED",
+    "location": "Raposa Coffee Wynwood, 400 NW 26th St, Miami",
+    "source": "meetup",
+    "identities": [
+      "https://www.meetup.com/miamibitcoinevents/events/ical/#event_rcktbvykccbjc@meetup.com"
+    ],
+    "organizer": "Bitcoin Grove",
+    "mapUrl": "https://maps.app.goo.gl/AvzxZa7RnayVnaFX8?g_st=ic",
+    "slug": "timechain-tuesdays-coffee-bitcoin-2027-01-26-a7aff9b4ab",
+    "firstSeen": "2026-12-13T10:20",
+    "lastSeen": "2026-12-13T10:20"
+  }
+]
