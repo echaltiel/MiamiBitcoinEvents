@@ -64,19 +64,6 @@ nav .btn{min-height:44px;padding:0 18px;font-size:16px}
 .hero .logo img{object-fit:contain}
 .hero h1{font:800 clamp(28px,3.1vw,40px)/1.12 Rubik,sans-serif;margin:0 auto 12px;max-width:15em;letter-spacing:-.01em}
 .hero h1 em{font-style:normal;color:var(--pink)}
-.hero .sub{font-size:clamp(17px,1.6vw,20px);margin:0 auto;max-width:27em;color:var(--soft)}
-.proof{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 10px;margin:20px 0 0;padding:0;list-style:none}
-.proof li{font:800 14px Rubik,sans-serif;background:#fff;box-shadow:inset 0 0 0 3px var(--ink);padding:6px 12px}
-.proof b{color:var(--pink)}
-
-.next{background:var(--ink);color:#fff;padding:clamp(24px,3vw,36px)}
-.next .kick{background:var(--pink);color:#fff}
-.next h2{font:800 clamp(26px,2.7vw,34px)/1.12 Rubik,sans-serif;margin:0 0 14px}
-.nwhen{font:800 clamp(20px,2vw,24px)/1.3 Rubik,sans-serif;color:var(--sun);margin:0 0 4px}
-.nwhere{font-size:17px;color:var(--lilac);margin:0 0 24px}
-.nbtns{display:grid;gap:12px}
-.nmore{display:flex;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;margin:18px 0 0;font-size:15px;color:var(--lilac)}
-.nmore a{color:#fff}
 @media(max-width:880px){.hgrid{grid-template-columns:1fr}.hero .logo{width:min(56vw,250px);margin-bottom:10px}}
 
 section.ch{padding:clamp(64px,8vw,112px) max(5vw,16px)}
@@ -218,14 +205,38 @@ footer .meta p{margin:0}footer .meta a{color:#fff}
 @media(max-width:600px){section.ch{padding-block:56px}.pop{text-shadow:-2px 0 var(--oc),2px 0 var(--oc),0 -2px var(--oc),0 2px var(--oc),-2px -2px var(--oc),2px -2px var(--oc),-2px 2px var(--oc),2px 2px var(--oc),4px 4px 0 var(--oc)}}
 .tips li{align-content:start}
 .head > div{max-width:none}.head p{max-width:42em}
+
+/* hero: next-up box + choose your player */
+.hgrid{align-items:center}
+.nx{background:#fff;box-shadow:inset 0 0 0 4px var(--ink);padding:18px 22px 16px;max-width:430px;margin:22px auto 0;text-align:left}
+.nx .kick{background:var(--pink);color:#fff;margin-bottom:10px;font-size:13px}
+.nx .nt{font:800 21px/1.2 Rubik,sans-serif;margin:0 0 4px}
+.nx .nw{font-size:16px;color:var(--soft);margin:0 0 8px}
+.nx .tl{display:inline-flex;min-height:40px;align-items:center;font-size:17px}
+.cyp{background:var(--ink);color:#fff;padding:clamp(24px,3vw,36px)}
+.cyp-h{color:var(--sun);font-size:clamp(26px,3vw,38px);margin:0 0 8px}
+.cyp-s{color:var(--lilac);font-size:16.5px;margin:0 0 20px}
+.players{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.pl{display:grid;grid-template-columns:52px minmax(0,1fr) auto;column-gap:14px;align-items:center;padding:14px 16px;background:#ffffff0d;box-shadow:inset 0 0 0 3px #ffffff38;text-decoration:none;color:#fff;position:relative}
+.pl:hover,.pl:focus-visible{background:#ffffff1c;box-shadow:inset 0 0 0 3px var(--sun)}
+.pl .pi{width:52px;height:52px;display:grid;place-items:center;background:var(--cream);color:var(--ink);font:700 19px Silkscreen,sans-serif}
+.pl .pn b{display:block;font:800 19px/1.2 Rubik,sans-serif}
+.pl .pn span{display:block;font-size:14.5px;line-height:1.4;color:var(--lilac)}
+.pl .go{font-size:18px;color:var(--sun);opacity:.55}
+.pl:hover .go{opacity:1}
+.pl.rec{background:var(--pink);box-shadow:inset 0 -5px 0 #b8126a,inset 0 0 0 3px #ff7dbb;padding-top:30px}
+.pl.rec .pi{background:#fff;color:var(--pink)}
+.pl.rec .pn span{color:#fff}
+.pl.rec .go{color:#fff;opacity:1;animation:blink 1s steps(2) infinite}
+.pl .pr{position:absolute;top:0;left:16px;font:700 12px/1 Silkscreen,sans-serif;text-transform:uppercase;background:var(--sun);color:var(--ink);padding:5px 8px}
+@keyframes blink{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.pl.rec .go{animation:none}}
+.events .kick{background:var(--pink);color:#fff}
 @media(max-width:880px){
- .hl{display:contents}
- .hgrid{gap:0;text-align:center}
- .hero .logo{order:1;width:min(48vw,200px)}
- .hero h1{order:2;margin-bottom:22px}
- .next{order:3;text-align:left}
- .hero .sub{order:4;margin-top:26px}
- .proof{order:5}
+ .hgrid{gap:28px;text-align:center}
+ .hero .logo{width:min(48vw,200px);margin-bottom:10px}
+ .hero h1{margin-bottom:0}
+ .cyp{text-align:left}
  .sky{height:104px}
  .cal{display:none}
 }

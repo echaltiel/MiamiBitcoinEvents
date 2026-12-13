@@ -52,7 +52,7 @@ function page(s, dates, ok) {
 <header class="top">
  <nav>
   <a class="brand" href="/" aria-label="Miami Bitcoin Events home"><img src="/art/icon.png" alt=""><span><i>Miami</i> <b>Bitcoin</b> Events</span></a>
-  <div class="links"><a href="/#events">Events</a><a href="/#meetups">Meetups</a><a href="/#first-time">First time?</a><a href="/#summit">Summit</a></div>
+  <div class="links"><a href="/#events">Upcoming events</a><a href="/#first-time">First time?</a><a href="/#summit">Conference</a></div>
   <a class="btn pink px" href="${utm('nav')}">Follow on Luma</a>
  </nav>
 </header>

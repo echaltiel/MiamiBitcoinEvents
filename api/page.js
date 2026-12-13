@@ -14,7 +14,7 @@ module.exports = async (req, res) => {
     const m = +data.month.split('-')[1];
     html = html
       .replace(/<div class="tix" id="tix">.*?<\/div>/, () => `<div class="tix" id="tix">${data.events.map(ticket).join('')}</div>`)
-      .replace('id="mhead">Coming up in Miami<', `id="mhead">${MONTH[m - 1]} in Miami<`)
+      .replace('id="mkick">This month<', `id="mkick">${MONTH[m - 1]} in Miami<`)
       .replace('</head>', () => `<script>window.__EVENTS__=${JSON.stringify({ month: data.month, events: data.events }).replace(/</g, '\\u003c')}</script>\n` +
         `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': data.upcoming.map(ld) }).replace(/</g, '\\u003c')}</script>\n</head>`);
   }

@@ -28,7 +28,7 @@
 <header class="top">
  <nav>
   <a class="brand" href="#top" aria-label="Miami Bitcoin Events home"><img src="/art/icon.png" alt=""><span><i>Miami</i> <b>Bitcoin</b> Events</span></a>
-  <div class="links"><a href="#events">Events</a><a href="#meetups">Meetups</a><a href="#first-time">First time?</a><a href="#summit">Summit</a></div>
+  <div class="links"><a href="#events">Upcoming events</a><a href="#first-time">First time?</a><a href="#summit">Conference</a></div>
   <a class="btn pink px" href="https://luma.com/miamibitcoinevents?utm_source=miamibitcoinevents.com&amp;utm_content=nav">Follow on Luma</a>
  </nav>
 </header>
@@ -39,21 +39,22 @@
   <div class="hl">
    <div class="slot logo" data-art="main.png"><img src="/art/main.png" alt="Miami Bitcoin Events logo" width="550" height="468"></div>
    <h1>Bitcoin events in Miami, <em>every week</em></h1>
-   <p class="sub">Free, in-person Bitcoin meetups: coffee in Wynwood, sunset drinks on South Beach, and dev and builder nights. Everyone's welcome, from curious to core dev.</p>
-   <ul class="proof">
-    <li><b>1,500+</b> members</li><li><b>4</b> regular meetups</li><li>Always <b>free</b></li>
-   </ul>
-  </div>
-  <div class="next px" id="next" aria-live="polite">
-   <p class="kick">Next up</p>
-   <h2 id="nt">Join us this week</h2>
-   <p class="nwhen" id="nw"></p>
-   <p class="nwhere" id="nl">See every upcoming event on our Luma calendar.</p>
-   <div class="nbtns">
-    <a class="btn pink px big wide" id="nr" href="https://luma.com/miamibitcoinevents?utm_source=miamibitcoinevents.com&amp;utm_content=next">See events on Luma</a>
-    <a class="btn ghost px wide" href="https://luma.com/miamibitcoinevents?utm_source=miamibitcoinevents.com&amp;utm_content=hero">Follow our Luma calendar</a>
+   <div class="nx px" id="next" aria-live="polite">
+    <p class="kick">Next up</p>
+    <p class="nt" id="nt">See what's on this week</p>
+    <p class="nw" id="nw"></p>
+    <a class="tl" id="nr" href="#events">All upcoming events</a>
    </div>
-   <p class="nmore"><span>Following gets you every new event by email.</span><a class="tl" id="nm" href="#events">All events this month</a></p>
+  </div>
+  <div class="cyp px" id="follow">
+   <p class="dsp cyp-h">Choose your player</p>
+   <p class="cyp-s">Pick where you want to follow our events. You'll hear about every meetup.</p>
+   <ul class="players">
+    <li><a class="pl rec px" href="https://luma.com/miamibitcoinevents?utm_source=miamibitcoinevents.com&amp;utm_content=player"><span class="pi">L</span><span class="pn"><b>Luma</b><span>Every event on one calendar. RSVP in one tap, reminders included.</span></span><span class="pr">Recommended</span><span class="go" aria-hidden="true">&#9654;</span></a></li>
+    <li><a class="pl px" href="https://www.meetup.com/miamibitcoinevents/"><span class="pi">M</span><span class="pn"><b>Meetup</b><span>Our original group, plus Bitcoin Grove's BitDevs and &#8383;uilder nights.</span></span><span class="go" aria-hidden="true">&#9654;</span></a></li>
+    <li id="club" hidden><a class="pl px" href="#"><span class="pi">CO</span><span class="pn"><b>Club Orange</b><span>Find us in the Orange Pill App.</span></span><span class="go" aria-hidden="true">&#9654;</span></a></li>
+    <li><a class="pl px" href="webcal://api.lu.ma/ics/get?entity=calendar&amp;id=cal-Twl5Y8bNHWDMVMo"><span class="pi">CAL</span><span class="pn"><b>Your phone's calendar</b><span>Apple, Google or Outlook. Updates by itself.</span></span><span class="go" aria-hidden="true">&#9654;</span></a></li>
+   </ul>
   </div>
  </div>
 </section>
@@ -63,8 +64,9 @@
  <div class="wrap">
   <div class="head">
    <div>
-    <h2 class="dsp pop rv" id="mhead">Coming up in Miami</h2>
-    <p class="rv" id="mnote">Every Bitcoin meetup we run or co-host this month, from Luma and Meetup. Times are Eastern.</p>
+    <p class="kick rv" id="mkick">This month</p>
+    <h2 class="dsp pop rv" id="mhead">Upcoming events</h2>
+    <p class="rv" id="mnote">Every Bitcoin meetup we run or co-host, from Luma and Meetup, including Bitcoin Grove's nights. Times are Eastern.</p>
    </div>
   </div>
   <div class="tix" id="tix"><p class="empty">Loading events… or <a href="https://luma.com/miamibitcoinevents">see them on Luma</a>.</p></div>
@@ -80,7 +82,7 @@
  <div class="wrap">
   <div class="head">
    <div>
-    <h2 class="dsp rv">Our regular meetups</h2>
+    <h2 class="dsp rv">Every month in Miami</h2>
     <p class="lead rv">From sunrise coffee to after-dark dev nights. Pick one and come say hi.</p>
    </div>
   </div>
@@ -232,20 +234,19 @@
  const clean=t=>t.replace(/\s+-\s+/,': ');
  const tix=document.getElementById('tix');
 
- const nextUp=(e,n)=>{
+ // Club Orange link: set CLUB to show it in the player list
+ const CLUB='';
+ if(CLUB){const c=document.getElementById('club');c.hidden=false;c.querySelector('a').href=CLUB}
+ const nextUp=e=>{
   if(!e)return;
-  const f=fmt(e.start),[y,m,d]=e.start.slice(0,10).split('-').map(Number);
-  const long=new Date(Date.UTC(y,m-1,d)).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',timeZone:'UTC'});
-  const l=label(e.start);
+  const f=fmt(e.start),l=label(e.start);
   document.getElementById('nt').textContent=clean(e.title);
-  document.getElementById('nw').textContent=(l==='Today'||l==='Tomorrow'?l+', '+long.split(', ')[1]:long)+' · '+f.t;
-  document.getElementById('nl').textContent=e.location||'Miami';
+  document.getElementById('nw').textContent=(l==='Today'||l==='Tomorrow'?l:`${f.wd}, ${f.m} ${f.d}`)+' · '+f.t+(e.location?' · '+e.location.split(',')[0]:'');
   const r=document.getElementById('nr');r.href=tag(e.url||LUMA,'next');r.textContent=rsvp(e);
-  if(n>1)document.getElementById('nm').textContent=`+${n-1} more this month`;
  };
  const render=(list,mo)=>{
-  nextUp(list[0],list.length);
-  if(mo){document.getElementById('mhead').textContent=`${MONTH[+mo.split('-')[1]-1]} in Miami`}
+  nextUp(list[0]);
+  if(mo){document.getElementById('mkick').textContent=`${MONTH[+mo.split('-')[1]-1]} in Miami`}
   if(!list.length){tix.innerHTML=`<p class="empty">New dates are on the way. <a href="${LUMA}">Follow us on Luma</a> to hear first.</p>`;return}
   tix.innerHTML=list.map((e,i)=>{const f=fmt(e.start),l=label(e.start);return`
   <article class="tk px rv ${kind(e.title)}" style="--d:${(i%2)*.08}s">
