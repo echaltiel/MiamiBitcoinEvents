@@ -437,3 +437,13 @@ h2.dsp{font-size:clamp(36px,5.2vw,68px)}
 /* v10: Righteous display font (Eddy dropped pixel type) */
 .dsp{font-weight:400;letter-spacing:.01em}
 .ev .ed b{letter-spacing:.01em}
+/* v11: Next up lists every event on the next event day */
+.nx.multi .kick{margin-bottom:6px}
+.nx .nl{list-style:none;margin:0;padding:0}
+.nx .nl li+li{margin-top:8px;padding-top:8px;border-top:2px dashed rgba(27,20,70,.18)}
+.nx.multi .nt{font-size:17px;line-height:1.25;margin:0 0 2px}
+.nx .nh{color:var(--pink);white-space:nowrap}
+.nx.multi .nw{font-size:14.5px;margin:0}
+.nx.multi .nw .tl{display:inline;min-height:0;font-size:14.5px;font-weight:700}
+.nx.multi .nw .tl{white-space:nowrap}
+@media(max-height:600px),(max-width:420px){.nx.multi{padding:10px 14px}.nx.multi .nt{font-size:15.5px}.nx.multi .nw,.nx.multi .nw .tl{font-size:13.5px}.nx .nl li+li{margin-top:6px;padding-top:6px}}
