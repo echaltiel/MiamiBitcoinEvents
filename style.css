@@ -97,3 +97,7 @@ header.top{border-bottom:4px solid var(--hot);box-shadow:0 4px 0 var(--sun)}
 @media(max-width:800px){.player-select{gap:16px}.player-card{padding:16px}.calendar-player{padding:0}.calendar-player summary{padding:16px}.player-stage{height:155px}.player-stage img{width:148px;height:148px}.player-action,.calendar-player summary:after{font-size:13px;padding:12px 6px}.player-card h3,.calendar-player b{font-size:26px}.player-badge,.calendar-player summary:before{font-size:10px}}
 @media(max-width:600px){.player-select{grid-template-columns:1fr;gap:22px;max-width:360px;margin:auto}.player-card{padding:20px}.calendar-player{padding:0}.calendar-player summary{padding:20px}.player-stage{height:160px;margin:12px 0 16px}.player-stage img{width:156px;height:156px}.player-action,.calendar-player summary:after{font-size:15px;margin-top:18px}.player-card h3,.calendar-player b{font-size:28px}.arcade-label{font-size:11px}.player-badge,.calendar-player summary:before{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.player-card,.player-stage img{transition:none}.player-card:hover,.player-card:focus-visible,.calendar-player:focus-within,.player-card:hover img,.calendar-player:focus-within img{transform:none}}
+
+/* Keep the navigation action quieter than the primary hero CTA. */
+.top .nav-cta{background:transparent;color:var(--ink);border:2px solid var(--ink);clip-path:none;box-shadow:none;min-height:44px;padding:9px 16px;font-size:14px;transition:background .15s,color .15s}
+.top .nav-cta:hover{background:var(--ink);color:var(--cream);transform:none}
