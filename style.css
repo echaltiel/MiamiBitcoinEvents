@@ -192,3 +192,7 @@ header.top{border-bottom:4px solid var(--hot);box-shadow:0 4px 0 var(--sun)}
 .series-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.series-actions .btn.large{min-height:48px;font-size:15px}.series-follow{font-size:13px;font-weight:500;min-height:44px;display:inline-flex;align-items:center}.series-welcome{font-size:12px;color:var(--soft);margin-top:12px}
 .series-about{padding-block:28px}.series-about-inner{max-width:780px}.series-about h2{font-size:27px;margin-bottom:10px}.series-about p{font-size:15px;color:var(--soft);line-height:1.6}.series-details{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}.series-details summary{cursor:pointer;font-size:14px;font-weight:600;padding:6px 0}.series-details p{margin-top:12px}
 @media(max-width:760px){.series-intro{grid-template-columns:1fr;gap:24px}.series-detail{padding-block:18px 28px}.series-back{margin-bottom:12px}.series-cover{box-shadow:5px 5px 0 var(--sun)}.series-summary h1{font-size:clamp(30px,8vw,40px)}.series-tagline{font-size:15px;margin-top:8px}.series-facts{margin:16px 0}.series-actions{gap:14px}.series-summary .eyebrow{font-size:10px}}
+
+/* Restore the original Summit pixel logo with sponsor lockup. */
+.summit-pixel-logo{width:min(900px,100%);margin:0 auto 36px}.summit-pixel-logo img{width:100%;height:auto;object-fit:contain}
+@media(max-width:600px){.summit-pixel-logo{margin-bottom:24px}}
