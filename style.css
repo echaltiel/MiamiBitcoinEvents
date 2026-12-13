@@ -110,8 +110,16 @@ header.top{border-bottom:4px solid var(--hot);box-shadow:0 4px 0 var(--sun)}
 .ev .er{font-size:24px;line-height:1.15;letter-spacing:-.03em;margin-left:auto}
 @media(max-width:380px){.ev .eh{padding:18px 16px;gap:10px;min-height:104px}.ev .dn{font-size:56px}.ev .dm{font-size:14px}.ev .dm b{font-size:18px}.ev .er{font-size:22px}}
 
-.community-intro{padding:48px 0;background:var(--cream)}
-.community-intro-inner{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-.community-intro h2{font-size:clamp(28px,3.2vw,40px);line-height:1.15}.community-intro h2 span{color:var(--pink)}
-.community-intro p{font-size:16px;color:var(--soft);line-height:1.65;margin-bottom:16px}.community-intro strong{color:var(--ink);font-weight:600}.community-intro .text-link{display:inline-block;padding-block:8px}
-@media(max-width:700px){.community-intro{padding:34px 0}.community-intro-inner{grid-template-columns:1fr;gap:18px}.community-intro p{font-size:15px;margin-bottom:10px}}
+/* A compact, logo-led lineup of independent local organizers. */
+.crew-select{padding:42px 0 38px;text-align:center;background:var(--cream)}
+.crew-select h2{font-size:clamp(28px,3.5vw,42px)}.crew-select h2>span{color:var(--pink)}
+.crew-caption{margin:10px auto 24px;color:var(--soft);font-size:15px}
+.crew-lineup{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:14px;align-items:center;max-width:660px;margin:auto}
+.crew-card{--crew-accent:var(--hot);display:block;min-width:0;border:2px solid var(--ink);background:#fffdf5;box-shadow:5px 5px 0 var(--crew-accent);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.grove-crew{--crew-accent:#7dc2bf}.crew-logo{display:flex;justify-content:center;align-items:center;height:166px;padding:16px;background:repeating-linear-gradient(0deg,transparent 0 19px,#211a4304 19px 20px)}
+.crew-logo img{height:132px;width:160px;object-fit:contain}.grove-crew .crew-logo img{height:126px;width:113px}
+.crew-name{display:flex;justify-content:center;align-items:center;gap:10px;padding:12px 8px;background:var(--crew-accent);border-top:2px solid var(--ink);font-size:14px;font-weight:700;line-height:1.35}.crew-plus{font:42px/1 Righteous,sans-serif;color:var(--orange)}
+.crew-card:hover,.crew-card:focus-visible{transform:translateY(-4px);box-shadow:5px 9px 0 var(--crew-accent)}
+.crew-invite{display:inline-flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;min-height:44px;margin-top:24px;padding:9px 16px;border:2px dashed #bcb2cc;text-decoration:none;font-size:14px}.crew-invite>span{font:24px/1 Righteous,sans-serif;color:var(--pink)}.crew-invite strong{text-decoration:underline;text-underline-offset:4px}.crew-invite:hover{border-color:var(--pink)}
+@media(max-width:600px){.crew-select{padding:30px 0}.crew-caption{font-size:13px;margin-bottom:20px}.crew-lineup{grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr);gap:8px}.crew-plus{font-size:28px}.crew-logo{height:130px;padding:12px}.crew-logo img{width:100%;height:106px}.grove-crew .crew-logo img{height:100px;width:90px}.crew-name{font-size:12px;min-height:54px;gap:4px;padding:8px 6px}.crew-name>span{display:none}.crew-invite{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.crew-card{transition:none}.crew-card:hover,.crew-card:focus-visible{transform:none}}
