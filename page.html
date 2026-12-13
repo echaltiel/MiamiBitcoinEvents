@@ -17,8 +17,8 @@
 <link rel="icon" href="/art/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=31ab7481">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600;700&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=4be3aa88">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Miami Bitcoin Events","url":"https://miamibitcoinevents.com/","logo":"https://miamibitcoinevents.com/art/main.png","description":"Free, in-person Bitcoin meetups and events in Miami, Florida.","areaServed":{"@type":"City","name":"Miami"},"sameAs":["https://luma.com/miamibitcoinevents","https://www.meetup.com/miamibitcoinevents/"]}</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -61,9 +61,9 @@
  <div class="wrap">
   <div class="head">
    <div>
-    <p class="kick rv" id="mkick">This month</p>
+    <p class="kick rv">Free · In person · All welcome</p>
     <h2 class="dsp pop rv" id="mhead">Upcoming events</h2>
-    <p class="rv" id="mnote">Every Bitcoin meetup we run or co-host, from Luma and Meetup, including Bitcoin Grove's nights. Times are Eastern.</p>
+    <p class="rv" id="mnote">The next Bitcoin meetups in Miami, including Bitcoin Grove's BitDevs and ₿uilder nights. Times are Eastern.</p>
    </div>
   </div>
   <div class="tix" id="tix"><p class="empty">Loading events… or <a href="https://luma.com/miamibitcoinevents">see them on Luma</a>.</p></div>
@@ -240,13 +240,13 @@
  };
  const render=(list,mo)=>{
   nextUp(list[0]);
-  if(mo){document.getElementById('mkick').textContent=`${MONTH[+mo.split('-')[1]-1]} in Miami`}
   if(!list.length){tix.innerHTML=`<p class="empty">New dates are on the way. <a href="${LUMA}">Follow us on Luma</a> to hear first.</p>`;return}
-  tix.innerHTML=list.map((e,i)=>{const f=fmt(e.start),l=label(e.start);return`
-  <article class="tk px rv ${kind(e.title)}" style="--d:${(i%2)*.08}s">
-   <div class="stub"><span>${f.m}</span><b>${f.d}</b><span>${f.wd}</span></div>
-   <div class="body">${l?`<span class="badge${l==='Today'?' today':''}">${l}</span>`:''}<h3>${esc(clean(e.title))}</h3><p>${esc(f.t)}${e.location?' · '+esc(e.location):''}</p>
-   <a class="tl" href="${esc(tag(e.url||LUMA,'list'))}">${rsvp(e)}</a></div>
+  const WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  tix.innerHTML=list.map((e,i)=>{const f=fmt(e.start),l=label(e.start),[y,m,d]=e.start.slice(0,10).split('-').map(Number),wd=WD[new Date(Date.UTC(y,m-1,d)).getUTCDay()],lu=e.source!=='meetup';return`
+  <article class="ev px rv ${kind(e.title)}" style="--d:${(i%3)*.06}s">
+   <div class="eh"><span class="ed">${wd}<b>${f.m} ${f.d}</b></span>${l?`<span class="badge${l==='Today'?' today':''}">${l}</span>`:''}</div>
+   <div class="eb"><p class="et">${esc(f.t)}</p><h3>${esc(clean(e.title))}</h3>${e.location?`<p class="el">${esc(e.location)}</p>`:''}
+   <a class="btn px ${lu?'pink':''} sm" href="${esc(tag(e.url||LUMA,'list'))}">${rsvp(e)}</a></div>
   </article>`}).join('');
   watch(tix);
  };
