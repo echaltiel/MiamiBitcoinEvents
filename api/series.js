@@ -44,14 +44,15 @@ function page(s, dates, ok) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=73f149f0">
+<link rel="stylesheet" href="/style.css?v=9541c586">
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <header class="top">
  <nav>
-  <div class="links"><a href="/#events"><span class="lg">Upcoming events</span><span class="sm">Events</span></a><a href="/#summit">Conference</a></div>
+  <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button>
+  <div class="links" id="navlinks"><a href="/#events"><span class="lg">Upcoming events</span><span class="sm">Events</span></a><a href="/#summit">Conference</a></div>
   <a class="btn pink px" href="${utm('nav')}">Follow on Luma</a>
  </nav>
 </header>
@@ -112,6 +113,14 @@ document.querySelectorAll('[data-end]').forEach(a=>{if(a.dataset.end<now)a.remov
 {const d=new Date(),m=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
 document.querySelectorAll('.slot[data-art]').forEach(s=>{const n=s.dataset.art.replace('{month}',m).split('|');const i=new Image();i.alt='';
 i.onload=()=>{s.classList.add('has');s.prepend(i)};i.onerror=()=>{n.shift();if(n.length)i.src='/art/'+n[0]};i.src='/art/'+n[0]})}
+</script>
+<script>
+{const b=document.querySelector('.burger'),l=document.getElementById('navlinks');
+const set=o=>{b.setAttribute('aria-expanded',o);l.classList.toggle('open',o)};
+b.addEventListener('click',()=>set(b.getAttribute('aria-expanded')!=='true'));
+l.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+document.addEventListener('click',e=>{if(!e.target.closest('nav'))set(false)})}
 </script>
 </body>
 </html>`;
