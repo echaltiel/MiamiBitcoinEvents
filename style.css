@@ -496,3 +496,4 @@ h2.dsp{font-size:clamp(36px,5.2vw,68px)}
 @media(max-width:880px){.ss-grid{grid-template-columns:1fr}.ss-side{order:-1}.ss-facts{grid-template-columns:1fr 1fr;row-gap:18px}}
 @media(max-width:420px){.ss-pillars{gap:8px}.ss-pillars li{padding:10px 11px}.ss-pillars b{font-size:20px}.ss-pillars span{font-size:13.5px}.ss .acts .btn{width:100%}}
 .ss .kick{font-size:13px}
+.ss{padding-bottom:clamp(56px,8vw,96px)}
