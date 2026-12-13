@@ -44,7 +44,7 @@ function page(s, dates, ok) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=a38f1d67">
+<link rel="stylesheet" href="/style.css?v=58fc0cb8">
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>

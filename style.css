@@ -473,3 +473,41 @@ h2.dsp{font-size:clamp(36px,5.2vw,68px)}
 .ev .eb{padding-top:14px}
 .ev .badge{white-space:nowrap;font-size:clamp(10px,3.6cqi,12px);padding:4px 7px}
 @container (max-width:300px){.ev .eh{gap:0 8px;padding-inline:12px}.ev .tm{font-size:20px}.ev .dm{letter-spacing:.04em}}
+/* v14: Sovereign Summit section in the conference's own look (navy, cream, sunset orange, Instrument Serif) */
+.ss{--sn:#001839;--sn2:#0A2B55;--sc:#F4ECE0;--so:#FF6941;--sv:#E8C46A;background:radial-gradient(120% 90% at 100% 0%,#123763 0%,var(--sn) 55%) ;color:var(--sc);border-top:0;font-family:Archivo,Rubik,sans-serif;padding-bottom:0}
+.ss-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.ss-eye{display:inline-block;margin:0 0 18px;font:700 13px/1 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--so);border:1.5px solid rgba(255,105,65,.5);border-radius:999px;padding:8px 14px}
+.ss h2{margin:0 0 6px;line-height:0}
+.ss-logo{width:min(100%,460px);height:auto}
+.ss-big{font:400 clamp(52px,6.4vw,92px)/.95 'Instrument Serif',Georgia,serif;margin:14px 0 12px;letter-spacing:-.01em;color:var(--sc);max-width:none}
+.ss-big em{color:var(--so)}
+.ss p.ss-sub{font-size:clamp(17px,1.4vw,19px);line-height:1.5;color:rgba(244,236,224,.8);margin:0 0 22px;max-width:30em}
+.ss-pillars{list-style:none;margin:0 0 26px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ss-pillars li{border:1px solid rgba(244,236,224,.16);border-radius:12px;padding:12px 14px;background:rgba(244,236,224,.04)}
+.ss-pillars b{display:block;font:400 26px/1 'Instrument Serif',Georgia,serif;color:var(--sc);margin-bottom:5px}
+.ss-pillars span{display:block;font-size:14px;line-height:1.35;color:rgba(244,236,224,.7)}
+.ss .acts{margin-top:0}
+.ss .btn.ss-btn,.ss .btn.ss-ghost{clip-path:none;border-radius:999px;min-height:52px;padding:0 26px;font:800 17px Archivo,sans-serif;box-shadow:none}
+.ss .btn.ss-btn{background:var(--so);color:#fff}
+.ss .btn.ss-btn:hover{background:#E1502B}
+.ss .btn.ss-ghost{background:transparent;color:var(--sc);box-shadow:inset 0 0 0 1.5px rgba(244,236,224,.45)}
+.ss .btn.ss-ghost:hover{box-shadow:inset 0 0 0 1.5px var(--sc)}
+.ss-media{margin:0;border-radius:18px;overflow:hidden;aspect-ratio:16/10;background:var(--sn2);box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.ss-media img{width:100%;height:100%;object-fit:cover;display:block}
+.ss-speak{display:flex;align-items:center;gap:14px;margin-top:18px;flex-wrap:wrap}
+.ss-faces{display:flex}
+.ss-faces img{width:52px;height:52px;border-radius:50%;border:3px solid var(--sn);object-fit:cover;background:var(--so)}
+.ss-faces img+img{margin-left:-14px}
+.ss-speak p{margin:0;font-size:15.5px;line-height:1.4;color:rgba(244,236,224,.85);max-width:22em}
+.ss-speak b{color:var(--sc)}
+.ss-facts{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(40px,6vw,72px);padding-top:22px;padding-bottom:26px;border-top:1px solid rgba(244,236,224,.16);gap:12px}
+.ss-facts li{font-size:15px;color:rgba(244,236,224,.75);text-align:center}
+.ss-facts b{font:400 24px 'Instrument Serif',Georgia,serif;color:var(--so)}
+@media(max-width:880px){.ss-grid{grid-template-columns:1fr}.ss-side{order:0}.ss-facts{grid-template-columns:1fr 1fr;row-gap:14px}}
+@media(max-width:420px){.ss-pillars{grid-template-columns:1fr 1fr;gap:8px}.ss-pillars li{padding:10px 11px}.ss-pillars b{font-size:22px}.ss-pillars span{font-size:13px}.ss .btn.ss-btn,.ss .btn.ss-ghost{width:100%;justify-content:center}.ss-faces img{width:44px;height:44px}}
+.ss p.ss-big{font:400 clamp(52px,6.4vw,92px)/.95 'Instrument Serif',Georgia,serif;max-width:none}
+.ss p.ss-eye{font-size:13px;max-width:none}
+.ss-facts li{line-height:1.45;display:flex;align-items:baseline;justify-content:center;gap:5px;flex-wrap:wrap}.ss-facts b{line-height:1}
+.ss .ss-speak p{font-size:15.5px;max-width:26em}
+@media(max-width:520px){.ss p.ss-eye{font-size:11px;letter-spacing:.08em;padding:7px 11px}.ss-facts{padding-bottom:10px}.ss-facts li{font-size:14px}}
+.ss-media{aspect-ratio:16/9}.ss-media img{object-position:center}
