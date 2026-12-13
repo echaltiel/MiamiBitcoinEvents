@@ -314,7 +314,7 @@ nav .links{margin-right:0;gap:28px}
 .pl .pi.lu-i .slot img{object-fit:cover;image-rendering:auto}
 .pl .pi.lu-i .slot.has + .lu{display:none}
 .chr{position:absolute;right:12px;bottom:5px;height:calc(100% + 16px);aspect-ratio:1;pointer-events:none;z-index:2;filter:drop-shadow(3px 3px 0 #0b0726)}
-.chr img{width:100%;height:100%;object-fit:contain;object-position:bottom center;image-rendering:pixelated}
+.chr img{width:100%;height:100%;object-fit:contain;object-position:bottom center;image-rendering:auto}
 .players li:has(.chr.has) .pl{padding-right:calc(clamp(56px,6.6vh,72px) + 24px)}
 .players li:has(.chr.has){margin-top:8px}
 .players li:has(.chr.has) .go{display:none}
