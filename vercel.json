@@ -25,6 +25,9 @@
   "functions": {
     "api/page.js": {
       "includeFiles": "page.html"
+    },
+    "api/series.js": {
+      "includeFiles": "page.html"
     }
   },
   "headers": [
