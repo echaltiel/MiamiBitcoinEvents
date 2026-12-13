@@ -30,7 +30,7 @@ test('Grove metadata uses Grove as organizer and does not invent offers',()=>{
 });
 test('cross-listed Timechain events retain Grove host in feed, card and structured data',async()=>{
  const old=global.fetch;global.fetch=async u=>({ok:true,text:async()=>u.includes('meetup')?feed('Timechain Tuesdays - Coffee & Bitcoin','20991215T130000Z','https://www.meetup.com/example'):'BEGIN:VCALENDAR\nEND:VCALENDAR'});
- try{const e=(await getEvents()).events[0];assert.equal(e.organizer,'Bitcoin Grove');assert.match(ticket(e),/org-grove/);assert.match(ticket(e),/Hosted by<\/small>Bitcoin Grove/);assert.equal(ld(e).organizer.name,'Bitcoin Grove');}finally{global.fetch=old;}
+ try{const e=(await getEvents()).events[0];assert.equal(e.organizer,'Bitcoin Grove');assert.equal(e.location,'Raposa Coffee Wynwood, 400 NW 26th St, Miami');assert.equal(e.mapUrl,'https://maps.app.goo.gl/AvzxZa7RnayVnaFX8?g_st=ic');assert.match(ticket(e),/org-grove/);assert.match(ticket(e),/Hosted by<\/small>Bitcoin Grove/);assert.equal(ld(e).organizer.name,'Bitcoin Grove');}finally{global.fetch=old;}
 });
 test('unrelated simultaneous events cannot replace the RSVP link',async()=>{
  const old=global.fetch;global.fetch=async u=>({ok:true,text:async()=>u.includes('meetup')?feed('Community gathering','20991215T130000Z','https://www.meetup.com/original'):u.includes('2DvN')?feed('Different gathering'):'BEGIN:VCALENDAR\nEND:VCALENDAR'});
@@ -39,4 +39,8 @@ test('unrelated simultaneous events cannot replace the RSVP link',async()=>{
 test('generic coffee and happy-hour events are not assigned to known series',()=>{
  const {seriesOf}=require('../lib/series');assert.equal(seriesOf('Coffee with a new group'),undefined);assert.equal(seriesOf('Unrelated happy hour'),undefined);
  assert.equal(seriesOf('South Beach Miami Bitcoin Happy Hour').organizer,'Miami Bitcoin Events');
+});
+test('Timechain cards use the supplied map pin without changing the feed venue or RSVP',()=>{
+ const e={title:'Timechain Tuesdays',start:'2026-12-15T08:00',location:'Original venue',url:'https://www.meetup.com/original'};
+ const html=ticket(e);assert.ok(html.includes('href="https://maps.app.goo.gl/AvzxZa7RnayVnaFX8?g_st=ic"'));assert.ok(html.includes('Original venue'));assert.ok(html.includes('href="https://www.meetup.com/original"'));
 });
