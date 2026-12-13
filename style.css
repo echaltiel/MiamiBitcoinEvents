@@ -511,3 +511,6 @@ h2.dsp{font-size:clamp(36px,5.2vw,68px)}
 .ss .ss-speak p{font-size:15.5px;max-width:26em}
 @media(max-width:520px){.ss p.ss-eye{font-size:11px;letter-spacing:.08em;padding:7px 11px}.ss-facts{padding-bottom:10px}.ss-facts li{font-size:14px}}
 .ss-media{aspect-ratio:16/9}.ss-media img{object-position:center}
+@media(max-width:880px){.ss-side{order:-1}.ss-speak{margin-bottom:6px}}
+.ss-speak{margin-top:14px}
+@media(max-width:880px){.ss p.ss-eye{display:none}.ss p.ss-big{margin-top:22px}}
